@@ -54,6 +54,11 @@
     <footer class="personal-footer">
       <a href="{{ '/' | relative_url }}">© {{ 'now' | date: '%Y' }} Kang Humin</a>
       <div><a href="{{ '/blog/' | relative_url }}">All Posts</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a><a href="https://github.com/EncryH">GitHub</a></div>
+      {% if jekyll.environment == 'production' and page.redirect_to == nil %}
+      <a class="personal-visitor-counter" href="https://hits.sh/encryh.github.io/" aria-label="오늘 및 누적 방문 횟수 통계" title="오늘 / 누적 방문 횟수 · Hits 집계">
+        <img src="https://hits.sh/encryh.github.io.svg?view=today-total&amp;style=flat-square&amp;label=%EC%98%A4%EB%8A%98%20%2F%20%EB%88%84%EC%A0%81%20%EB%B0%A9%EB%AC%B8&amp;color=f3f3f1&amp;labelColor=ffffff" alt="오늘 / 누적 방문 횟수" height="20" referrerpolicy="no-referrer" decoding="async">
+      </a>
+      {% endif %}
     </footer>
     {% include scripts.html %}
     <script src="{{ '/assets/js/personal.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

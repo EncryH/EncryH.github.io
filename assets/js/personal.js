@@ -1,4 +1,10 @@
 (() => {
+  const counter = document.querySelector('.personal-visitor-counter img');
+  if (counter) {
+    const hideCounter = () => { counter.closest('.personal-visitor-counter').hidden = true; };
+    counter.addEventListener('error', hideCounter);
+    if (counter.complete && !counter.naturalWidth) hideCounter();
+  }
   const blog = document.querySelector('[data-blog]');
   if (!blog) return;
   const search = blog.querySelector('[data-blog-search]');
