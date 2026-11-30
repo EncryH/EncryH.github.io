@@ -55,9 +55,15 @@
       <a href="{{ '/' | relative_url }}">© {{ 'now' | date: '%Y' }} Kang Humin</a>
       <div><a href="{{ '/blog/' | relative_url }}">All Posts</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a><a href="https://github.com/EncryH">GitHub</a></div>
       {% if jekyll.environment == 'production' and page.redirect_to == nil %}
-      <span class="personal-visitor-counter" data-visitor-site="{{ site.url | downcase | escape }}">방문자 집계 중</span>
+      {% assign visitor_snapshot = site.data.visitor-snapshot %}
+      <span class="personal-visitor-counter" data-visitor-site="{{ site.url | downcase | escape }}" data-visitor-snapshot-at="{{ visitor_snapshot.captured_at | escape }}">
+        방문 {{ visitor_snapshot.today }}명 · 누적 {{ visitor_snapshot.total }}명 <span>({{ visitor_snapshot.label | escape }} 기준)</span>
+      </span>
       {% endif %}
     </footer>
+    {% if jekyll.environment == 'production' and page.redirect_to == nil %}
+      <script src="{{ '/assets/js/visitor-counter.js' | relative_url }}?v={{ site.time | date: '%s' }}" async></script>
+    {% endif %}
     {% include scripts.html %}
     <script src="{{ '/assets/js/personal.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   </body>
