@@ -55,9 +55,7 @@
       <a href="{{ '/' | relative_url }}">© {{ 'now' | date: '%Y' }} Kang Humin</a>
       <div><a href="{{ '/blog/' | relative_url }}">All Posts</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a><a href="https://github.com/EncryH">GitHub</a></div>
       {% if jekyll.environment == 'production' and page.redirect_to == nil %}
-      <span class="personal-visitor-counter" data-visitor-site="{{ site.url | downcase | escape }}" hidden>
-        오늘 <span data-visitor-today></span>명 · 누적 <span data-visitor-total></span>명
-      </span>
+      <span class="personal-visitor-counter" data-visitor-site="{{ site.url | downcase | escape }}">방문자 집계 중</span>
       {% endif %}
     </footer>
     {% include scripts.html %}
