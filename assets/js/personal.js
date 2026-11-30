@@ -1,10 +1,52 @@
 (() => {
-  const counter = document.querySelector('.personal-visitor-counter img');
-  if (counter) {
-    const hideCounter = () => { counter.closest('.personal-visitor-counter').hidden = true; };
-    counter.addEventListener('error', hideCounter);
-    if (counter.complete && !counter.naturalWidth) hideCounter();
+  const counter = document.querySelector('[data-visitor-site]');
+  if (counter?.dataset.visitorSite === window.location.origin) {
+    showVisitorCount(counter).catch(() => {
+      // Keep the counter hidden when the service is unavailable.
+    });
   }
+
+  async function showVisitorCount(counter) {
+    const day = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Asia/Seoul',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format();
+    const headers = new Headers({
+      'x-bsz-referer': `${counter.dataset.visitorSite}/__visitors/${day}`,
+    });
+    const identityKey = 'encryh-visitor-id';
+    try {
+      const identity = localStorage.getItem(identityKey);
+      if (identity) headers.set('Authorization', `Bearer ${identity}`);
+    } catch {
+      // The service can also identify a browser without local storage.
+    }
+
+    const response = await fetch('https://busuanzi.9420.ltd/api', {
+      method: 'POST',
+      headers,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    });
+    if (!response.ok) return;
+    const { success, data } = await response.json();
+    if (!success || !data) return;
+    const { page_uv: today, site_uv: total } = data;
+    if (![today, total].every(value => Number.isSafeInteger(value) && value >= 0)) return;
+
+    try {
+      const identity = response.headers.get('Set-Bsz-Identity');
+      if (identity) localStorage.setItem(identityKey, identity);
+    } catch {
+      // A storage restriction should not prevent the counts from appearing.
+    }
+    counter.querySelector('[data-visitor-today]').textContent = today.toLocaleString('ko-KR');
+    counter.querySelector('[data-visitor-total]').textContent = total.toLocaleString('ko-KR');
+    counter.hidden = false;
+  }
+
   const blog = document.querySelector('[data-blog]');
   if (!blog) return;
   const search = blog.querySelector('[data-blog-search]');

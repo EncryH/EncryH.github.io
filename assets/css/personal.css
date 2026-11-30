@@ -111,8 +111,7 @@ body.personal-site {
 .personal-about-copy p { margin: 0 0 24px; text-wrap: pretty; }
 .personal-footer { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 24px; margin-top: 96px; padding: 26px 0 34px; border-top: 1px solid var(--line); font-size: 13px; color: var(--secondary); }
 .personal-footer > div { display: flex; gap: 25px; }
-.personal-visitor-counter { grid-column: 1 / -1; justify-self: end; line-height: 1; }
-.personal-visitor-counter img { display: block; width: auto; height: 20px; max-width: 100%; }
+.personal-visitor-counter { grid-column: 1 / -1; justify-self: end; font-variant-numeric: tabular-nums; }
 
 /* Let existing archives, search and Markdown posts share the same quiet shell. */
 .personal-site .sidebar:not(.sidebar__right) { display: none; }
