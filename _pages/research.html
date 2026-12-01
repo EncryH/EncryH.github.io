@@ -21,8 +21,9 @@ description: 공개된 취약점 제보와 CVE를 정리합니다.
             <time datetime="{{ advisory.date | date: '%Y-%m-%d' }}">{{ advisory.date | date: '%Y.%m.%d' }}</time>
             <div>
               <h3><a href="{{ advisory.url | escape }}">{{ advisory.title | escape }}</a></h3>
-              {% if advisory.cve and advisory.cve != empty %}
-                <span class="personal-project-meta">{{ advisory.cve | escape }}</span>
+              {% assign identifier = advisory.cve | default: advisory.ghsa %}
+              {% if identifier and identifier != empty %}
+                <span class="personal-project-meta">{{ identifier | escape }}</span>
               {% endif %}
             </div>
           </article>

@@ -1,2 +1,5 @@
-# 공개된 제보만 추가합니다. 항목 필드: date (YYYY-MM-DD), title, url, cve (선택).
-[]
+# 공개된 제보만 추가합니다. date는 한국 시간 공개일, ghsa와 cve는 선택입니다.
+- date: "2026-11-24"
+  title: "WordPress Members 플러그인 비인증 접근 제어 우회"
+  url: "https://github.com/caseproof/members/security/advisories/GHSA-9354-3r6h-6x49"
+  ghsa: "GHSA-9354-3r6h-6x49"
