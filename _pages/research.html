@@ -1,0 +1,35 @@
+---
+layout: default
+title: Research
+permalink: /research/
+description: 공개된 취약점 제보와 CVE를 정리합니다.
+---
+<main id="main" class="personal-main">
+  <header class="personal-page-heading">
+    <h1>Research<span>.</span></h1>
+    <p>{{ page.description }}</p>
+  </header>
+  <section class="personal-section" aria-labelledby="advisories-title">
+    <div class="personal-section-heading">
+      <h2 id="advisories-title">공개 제보</h2>
+    </div>
+    {% assign advisories = site.data.security-advisories | sort: 'date' | reverse %}
+    {% if advisories.size > 0 %}
+      <div class="personal-post-list">
+        {% for advisory in advisories %}
+          <article class="personal-post-row">
+            <time datetime="{{ advisory.date | date: '%Y-%m-%d' }}">{{ advisory.date | date: '%Y.%m.%d' }}</time>
+            <div>
+              <h3><a href="{{ advisory.url | escape }}">{{ advisory.title | escape }}</a></h3>
+              {% if advisory.cve and advisory.cve != empty %}
+                <span class="personal-project-meta">{{ advisory.cve | escape }}</span>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="personal-empty">아직 등록된 제보가 없습니다.</p>
+    {% endif %}
+  </section>
+</main>

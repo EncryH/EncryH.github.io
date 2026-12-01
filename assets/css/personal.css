@@ -196,11 +196,13 @@ body.personal-site {
   .personal-site .page__content h1 { font-size: 23px; }
   .personal-site .page__content h2 { font-size: 21px; }
 }
-@media (max-width: 540px) {
+@media (max-width: 640px) {
   .personal-header { display: grid; grid-template-columns: 1fr auto; gap: 0; padding-top: 16px; }
   .personal-logo { font-size: 24px; }
-  .personal-nav { grid-column: 1 / -1; grid-row: 2; gap: 24px; }
+  .personal-nav { grid-column: 1 / -1; grid-row: 2; gap: 20px; flex-wrap: wrap; }
   .personal-socials { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 540px) {
   .personal-project-grid { grid-template-columns: 1fr; gap: 32px; }
   .personal-project-image { aspect-ratio: 1.8; margin-bottom: 14px; }
   .personal-project h3 { font-size: 20px; }

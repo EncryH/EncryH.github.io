@@ -24,6 +24,7 @@
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
         <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
         <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'single' or page.taxonomy %} aria-current="page"{% endif %}>Blog</a>
+        <a href="{{ '/research/' | relative_url }}"{% if page.url == '/research/' %} aria-current="page"{% endif %}>Research</a>
       </nav>
       <nav class="personal-socials" aria-label="소셜 프로필">
         {% assign social_names = 'GitHub,LinkedIn,Instagram' | split: ',' %}
