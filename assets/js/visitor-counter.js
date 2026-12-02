@@ -6,25 +6,25 @@
     return;
   }
   showVisitorCount(counter).catch(() => {
-    // The page already contains a dated snapshot.
+    // Keep the available count or the unavailable indicator.
   });
 
   async function showVisitorCount(counter) {
-    const day = new Intl.DateTimeFormat('sv-SE', {
+    const calendar = new Intl.DateTimeFormat('sv-SE', {
       timeZone: 'Asia/Seoul',
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
-    }).format();
+    });
+    const day = calendar.format();
     const headers = new Headers({
       'x-bsz-referer': `${counter.dataset.visitorSite}/__visitors/${day}`,
     });
     const identityKey = 'encryh-visitor-id';
     const snapshotKey = 'encryh-visitor-snapshot';
     const isCount = value => Number.isSafeInteger(value) && value >= 0;
-    const formatCount = value => isCount(value) ? `${value.toLocaleString('ko-KR')}명` : '—';
-    const render = (today, total, suffix = '') => {
-      counter.textContent = `오늘 ${formatCount(today)} · 누적 ${formatCount(total)}${suffix}`;
+    const render = today => {
+      counter.textContent = `오늘 방문자 ${today.toLocaleString('ko-KR')}명`;
     };
     let cached;
     try {
@@ -35,8 +35,14 @@
       // Live counts are still available when browser storage is restricted.
     }
 
-    if (isCount(cached?.total) && Date.parse(cached.capturedAt) > Date.parse(counter.dataset.visitorSnapshotAt)) {
-      render(cached.day === day ? cached.today : undefined, cached.total, ' (최근 집계)');
+    const snapshotAt = Date.parse(counter.dataset.visitorSnapshotAt);
+    const snapshotToday = Number(counter.dataset.visitorSnapshotToday || NaN);
+    const hasSnapshot = Number.isFinite(snapshotAt) && calendar.format(snapshotAt) === day && isCount(snapshotToday);
+    if (cached?.day === day && isCount(cached.today) &&
+        (!hasSnapshot || Date.parse(cached.capturedAt) > snapshotAt)) {
+      render(cached.today);
+    } else if (hasSnapshot) {
+      render(snapshotToday);
     }
 
     // Visits use deduplicated counts, so retrying a request is safe.
@@ -55,15 +61,19 @@
         if (!response.ok) continue;
         const { success, data } = await response.json();
         if (!success || !data) continue;
-        const { page_uv: today, site_uv: total } = data;
-        if (!isCount(today) || !isCount(total)) continue;
+        const { page_uv: today } = data;
+        if (!isCount(today)) continue;
+        if (calendar.format() !== day) {
+          counter.textContent = '오늘 방문자 —';
+          return;
+        }
 
-        render(today, total);
+        render(today);
         try {
           const identity = response.headers.get('Set-Bsz-Identity');
           if (identity) localStorage.setItem(identityKey, identity);
           localStorage.setItem(snapshotKey, JSON.stringify({
-            day, today, total, capturedAt: new Date().toISOString(),
+            day, today, capturedAt: new Date().toISOString(),
           }));
         } catch {
           // A storage restriction should not prevent the counts from appearing.
