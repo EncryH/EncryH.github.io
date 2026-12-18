@@ -1,0 +1,728 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="ko-KR" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>🎮 C언어 테트리스 프로젝트 | EncryH.blog</title>
+<meta name="description" content="C언어 테트리스 콘솔 게임">
+
+
+  <meta name="author" content="Kang Humin">
+  
+  <meta property="article:author" content="Kang Humin">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="EncryH.blog">
+<meta property="og:title" content="🎮 C언어 테트리스 프로젝트">
+<meta property="og:url" content="https://encryh.github.io/c/Tetris/">
+
+
+  <meta property="og:description" content="C언어 테트리스 콘솔 게임">
+
+
+
+  <meta property="og:image" content="https://encryh.github.io/image/2025-08-12-Tetris/Tetris_Game%20%EC%8B%A4%ED%96%89%20%ED%99%94%EB%A9%B4.png">
+
+
+
+
+
+  <meta property="article:published_time" content="2023-12-25T15:20:00+09:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://encryh.github.io/c/Tetris/">
+
+
+
+
+
+
+
+
+
+
+
+  <meta name="naver-site-verification" content="3c15c6d78f6cd1cbe01cad2c8d186ed9c12876b5">
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="EncryH.blog Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png?v=1">
+
+<!-- Pretendard font -->
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<!-- end custom head snippets -->
+
+    <link rel="stylesheet" href="/assets/css/personal.css?v=1797596109">
+    
+  </head>
+  <body class="personal-site layout--single">
+    <a class="personal-skip" href="#main">본문 바로가기</a>
+    <header class="personal-header">
+      <a class="personal-logo" href="/" aria-label="KangHumin 홈">KangHumin<span>.</span></a>
+      <nav class="personal-nav" aria-label="주 메뉴">
+        <a href="/about/">About</a>
+        <a href="/projects/">Projects</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/research/">Research</a>
+      </nav>
+      <nav class="personal-socials" aria-label="소셜 프로필">
+        
+        
+          
+          
+          <a class="personal-social" href="https://github.com/EncryH" aria-label="GitHub 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.09c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+              
+          </a>
+          
+        
+          
+          
+          <a class="personal-social" href="https://www.linkedin.com/in/%ED%9B%84%EB%AF%BC-%EA%B0%95-b278b03b5/" aria-label="LinkedIn 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg>
+              
+          </a>
+          
+        
+          
+          
+          <a class="personal-social" href="https://instagram.com/h07zzm" aria-label="Instagram 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs><linearGradient id="header-instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFDC80"/><stop offset="25%" stop-color="#FCAF45"/><stop offset="50%" stop-color="#E1306C"/><stop offset="75%" stop-color="#C13584"/><stop offset="100%" stop-color="#5851DB"/></linearGradient></defs>
+                <rect width="24" height="24" rx="5.5" fill="url(#header-instagram-gradient)"/>
+                <rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="3.4" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="16.5" cy="7.5" r="1.1" fill="#fff"/>
+              </svg>
+            
+          </a>
+          
+        
+      </nav>
+    </header>
+    <div class="initial-content">
+
+
+
+
+  
+    
+
+
+
+<nav class="breadcrumbs">
+  <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+    
+    
+    
+      
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
+
+          <meta itemprop="position" content="1" />
+        </li>
+        <span class="sep">/</span>
+      
+      
+        
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          
+            
+            <a href="/blog/?category=C" itemprop="item"><span itemprop="name">C</span></a>
+          
+          <meta itemprop="position" content="2" />
+        </li>
+        <span class="sep">/</span>
+      
+    
+      
+      
+        <li class="current">🎮 C언어 테트리스 프로젝트</li>
+      
+    
+  </ol>
+</nav>
+
+  
+
+
+<div id="main" role="main">
+  
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="🎮 C언어 테트리스 프로젝트">
+    <meta itemprop="description" content="C언어 테트리스 콘솔 게임">
+    <meta itemprop="datePublished" content="2023-12-25T15:20:00+09:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header class="page__header-tistory">
+          
+            <span class="page__category-label">C</span>
+          
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://encryh.github.io/c/Tetris/" itemprop="url">🎮 C언어 테트리스 프로젝트
+</a>
+          </h1>
+          <div class="page__header-meta">
+            <span class="page__header-author">Kang Humin</span>
+            
+              <span class="page__header-sep">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+              <span class="page__header-date">2023. 12. 25. 15:20</span>
+            
+          </div>
+          <hr class="page__header-divider">
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc">
+              <details class="toc__toggle" open>
+                <summary class="nav__title"><i class="fas fa-file-alt"></i> 목차</summary>
+                <ul class="toc__menu"><li><a href="#c언어-테트리스-콘솔-게임">C언어 테트리스 콘솔 게임</a><ul><li><a href="#-개발-환경">🛠 개발 환경</a></li><li><a href="#설계-및-구조">설계 및 구조</a></li><li><a href="#핵심-기능-구현">핵심 기능 구현</a><ul><li><a href="#-자동-블록-하강--일정-시간마다-블록이-한-칸씩-내려감">✅ 자동 블록 하강 : 일정 시간마다 블록이 한 칸씩 내려감</a></li><li><a href="#-좌우-이동-회전--방향키로-블록을-자유롭게-이동-및-회전-가능">✅ 좌우 이동 회전 : 방향키로 블록을 자유롭게 이동 및 회전 가능</a></li><li><a href="#-라인-삭제-기능--가득-찬-라인을-자동으로-삭제하고-점수를-계산">✅ 라인 삭제 기능 : 가득 찬 라인을 자동으로 삭제하고 점수를 계산</a></li><li><a href="#-게임-오버-판정--블록이-화면-상단에-도달하면-게임-종료">✅ 게임 오버 판정 : 블록이 화면 상단에 도달하면 게임 종료</a></li><li><a href="#-최고-점수high-score--점수-저장-및-콘솔-화면에-출력">✅ 최고 점수(High Score) : 점수 저장 및 콘솔 화면에 출력</a></li><li><a href="#-next-블럭-표시--다음에-나올-블럭을-오른쪽-패널에-시각적으로-출력">✅ NEXT 블럭 표시 : 다음에 나올 블럭을 오른쪽 패널에 시각적으로 출력</a></li><li><a href="#-게임-시간-표시--플레이-타이머를-실시간으로-콘솔에-출력">✅ 게임 시간 표시 : 플레이 타이머를 실시간으로 콘솔에 출력</a></li><li><a href="#-게임-레벨-및-속도-조절--점수-또는-라인-수에-따라-자동으로-속도-증가">✅ 게임 레벨 및 속도 조절 : 점수 또는 라인 수에 따라 자동으로 속도 증가</a></li><li><a href="#-텍스트-색상-적용--블럭과-ui-텍스트에-색상을-입혀-가독성-향상">✅ 텍스트 색상 적용 : 블럭과 UI 텍스트에 색상을 입혀 가독성 향상</a></li><li><a href="#-제한-시간--제한-시간-안에-목표-점수-미달-시-게임-종료">✅ 제한 시간 : 제한 시간 안에 목표 점수 미달 시 게임 종료</a></li><li><a href="#-그림자-블럭--블럭이-떨어질-위치를-미리-보여주어-사용자가-착지-위치를-판단할-수-있습니다">✅ 그림자 블럭 : 블럭이 떨어질 위치를 미리 보여주어 사용자가 착지 위치를 판단할 수 있습니다.</a></li></ul></li><li><a href="#디버깅-게임-시간-표시-시-메인-루프-정지-에러">디버깅 [게임 시간 표시 시 메인 루프 정지 에러]</a><ul><li><a href="#점유된-스레드">점유된 스레드</a></li><li><a href="#정상적으로-실행되는-스레드">정상적으로 실행되는 스레드</a></li></ul></li><li><a href="#실행-화면">실행 화면</a><ul><li><a href="#시작화면">시작화면</a></li><li><a href="#게임-중-화면">게임 중 화면</a></li></ul></li></ul></li></ul>
+              </details>
+            </nav>
+          </aside>
+        
+        <h1 id="c언어-테트리스-콘솔-게임">C언어 테트리스 콘솔 게임</h1>
+
+<h2 id="-개발-환경">🛠 개발 환경</h2>
+<p>● 언어(Language) : C<br />
+● 개발 도구(IDE) : Visual Studio<br />
+● 운영체제(OS) : Windows</p>
+
+<h2 id="설계-및-구조">설계 및 구조</h2>
+<p>● Main.c : 게임 루프 및 전체 흐름 제어<br />
+● Console.c : 콘솔 커서 제어 및 출력 관련 함수<br />
+● Data.c : 블록 데이터, 점수 처리<br />
+● Tetris.h : 전역 상수 및 함수 선언<br /></p>
+
+<h2 id="핵심-기능-구현">핵심 기능 구현</h2>
+<h3 id="-자동-블록-하강--일정-시간마다-블록이-한-칸씩-내려감">✅ <strong>자동 블록 하강</strong> : 일정 시간마다 블록이 한 칸씩 내려감</h3>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">if</span> <span class="p">(</span><span class="n">check_time</span><span class="p">())</span> <span class="c1">// 화면갱신시간에 도달하면</span>
+		<span class="n">key</span> <span class="o">=</span> <span class="n">DOWNKEY</span><span class="p">;</span> <span class="c1">// 아래쪽으로 취급</span>
+</code></pre></div></div>
+
+<h3 id="-좌우-이동-회전--방향키로-블록을-자유롭게-이동-및-회전-가능">✅ <strong>좌우 이동 회전</strong> : 방향키로 블록을 자유롭게 이동 및 회전 가능</h3>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 입력에 따라 블록을 이동하거나 회전</span>
+<span class="kt">int</span> <span class="nf">process_event</span><span class="p">(</span><span class="kt">int</span> <span class="n">key</span><span class="p">)</span>
+<span class="p">{</span>
+	<span class="kt">int</span> <span class="n">addy</span><span class="p">;</span> <span class="c1">// 공백키 처리 변수</span>
+	<span class="kt">int</span> <span class="n">ret</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="c1">// 리턴값</span>
+	<span class="k">if</span> <span class="p">(</span><span class="n">check_time</span><span class="p">())</span> <span class="c1">// 화면갱신시간에 도달하면</span>
+		<span class="n">key</span> <span class="o">=</span> <span class="n">DOWNKEY</span><span class="p">;</span> <span class="c1">// 아래쪽으로 취급</span>
+	<span class="k">switch</span> <span class="p">(</span><span class="n">key</span><span class="p">)</span>
+	<span class="p">{</span>
+	<span class="k">case</span> <span class="n">RIGHTKEY</span><span class="p">:</span>
+		<span class="k">if</span> <span class="p">(</span><span class="n">can_move</span><span class="p">(</span><span class="n">blockx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">))</span> <span class="c1">// 오른쪽으로 갈 수 있으면</span>
+		<span class="p">{</span>
+			<span class="n">delete_block</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">);</span> <span class="c1">// 지우고</span>
+			<span class="n">blockx</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="c1">// 옮기고</span>
+			<span class="n">draw_block</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">);</span> <span class="c1">// 다시 그림</span>
+		<span class="p">}</span>
+		<span class="k">break</span><span class="p">;</span>
+	<span class="k">case</span> <span class="n">LEFTKEY</span><span class="p">:</span>
+		<span class="k">if</span> <span class="p">(</span><span class="n">can_move</span><span class="p">(</span><span class="n">blockx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">))</span> <span class="c1">// 왼쪽으로 갈 수 있으면</span>
+		<span class="p">{</span>
+			<span class="n">delete_block</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">);</span> <span class="c1">// 지우고</span>
+			<span class="n">blockx</span> <span class="o">-=</span> <span class="mi">1</span><span class="p">;</span> <span class="c1">// 옮기고</span>
+			<span class="n">draw_block</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">);</span> <span class="c1">// 다시 그림</span>
+		<span class="p">}</span>
+		<span class="k">break</span><span class="p">;</span>
+	<span class="k">case</span> <span class="n">UPKEY</span><span class="p">:</span>
+		<span class="k">if</span> <span class="p">(</span><span class="n">can_move</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="p">(</span><span class="n">block_rotation</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span><span class="p">))</span> <span class="c1">// 회전</span>
+		<span class="p">{</span>
+			<span class="n">delete_block</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">);</span> <span class="c1">// 지우고</span>
+			<span class="n">block_rotation</span> <span class="o">=</span> <span class="p">(</span><span class="n">block_rotation</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span><span class="p">;</span>
+			<span class="n">draw_block</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">);</span> <span class="c1">// 다시 그림</span>
+		<span class="p">}</span>
+		<span class="k">break</span><span class="p">;</span>
+	<span class="k">case</span> <span class="n">DOWNKEY</span><span class="p">:</span>
+		<span class="k">if</span> <span class="p">(</span><span class="n">can_move</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">))</span> <span class="c1">// 아래쪽으로 갈 수 있으면</span>
+		<span class="p">{</span>
+			<span class="n">delete_block</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">);</span> <span class="c1">// 지우고</span>
+			<span class="n">blocky</span> <span class="o">=</span> <span class="n">blocky</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+			<span class="n">draw_block</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">);</span> <span class="c1">// 다시 그림</span>
+		<span class="p">}</span>
+		<span class="k">else</span> <span class="c1">// 블록이 맨밑이면</span>
+		<span class="p">{</span>
+			<span class="n">set_block</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">);</span>
+			<span class="n">ret</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="c1">// 1 리턴</span>
+		<span class="p">}</span>
+		<span class="k">break</span><span class="p">;</span>
+	<span class="k">case</span> <span class="n">SPACE</span><span class="p">:</span>
+		<span class="n">addy</span> <span class="o">=</span> <span class="n">blocky</span><span class="p">;</span>
+
+		<span class="k">do</span> <span class="p">{</span>
+			<span class="n">addy</span> <span class="o">=</span> <span class="n">addy</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+		<span class="p">}</span> <span class="k">while</span> <span class="p">(</span><span class="n">can_move</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">addy</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">));</span>
+
+		<span class="n">delete_block</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">);</span>
+		<span class="n">blocky</span> <span class="o">=</span> <span class="n">addy</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+		<span class="n">draw_block</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">);</span>
+		<span class="n">set_block</span><span class="p">(</span><span class="n">blockx</span><span class="p">,</span> <span class="n">blocky</span><span class="p">,</span> <span class="n">current_block</span><span class="p">,</span> <span class="n">block_rotation</span><span class="p">);</span>
+		<span class="n">ret</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+	<span class="nl">default:</span>
+		<span class="k">break</span><span class="p">;</span>
+	<span class="p">}</span>
+	<span class="k">return</span> <span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="-라인-삭제-기능--가득-찬-라인을-자동으로-삭제하고-점수를-계산">✅ <strong>라인 삭제 기능</strong> : 가득 찬 라인을 자동으로 삭제하고 점수를 계산</h3>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 게임판에서 한 줄 라인을 찾아 지우고, 점수 및 레벨을 업데이트</span>
+<span class="kt">int</span> <span class="nf">check_line</span><span class="p">()</span>
+<span class="p">{</span>
+	<span class="kt">int</span> <span class="n">dlines</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+	<span class="kt">int</span> <span class="n">checky</span><span class="p">,</span> <span class="n">checkx</span><span class="p">;</span> <span class="c1">// 게시판 좌표</span>
+	<span class="kt">int</span> <span class="n">filled</span><span class="p">;</span> <span class="c1">// 한 라인에 블럭 조각 채워진 수</span>
+	<span class="n">checky</span> <span class="o">=</span> <span class="n">blocky</span> <span class="o">+</span> <span class="mi">4</span><span class="p">;</span> <span class="c1">// 라인 검사 초기값</span>
+
+	<span class="k">do</span>
+	<span class="p">{</span>
+		<span class="k">if</span> <span class="p">(</span><span class="n">checky</span> <span class="o">&gt;=</span> <span class="n">PLATEY</span><span class="p">)</span> <span class="c1">// 라인이 바깥이면</span>
+			<span class="n">checky</span> <span class="o">-=</span> <span class="mi">1</span><span class="p">;</span> <span class="c1">// 한 줄 위를 검사</span>
+		<span class="k">else</span>
+		<span class="p">{</span>
+			<span class="n">filled</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="c1">// 라인 내 블럭 조각 수 0으로 초기화</span>
+			<span class="k">for</span> <span class="p">(</span><span class="n">checkx</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">checkx</span> <span class="o">&lt;</span> <span class="n">PLATEX</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span> <span class="n">checkx</span><span class="o">++</span><span class="p">)</span>
+				<span class="k">if</span> <span class="p">(</span><span class="n">game_plate</span><span class="p">[</span><span class="n">checky</span><span class="p">][</span><span class="n">checkx</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="c1">// 한줄에 대하여 블록 조각 수를 셈</span>
+					<span class="n">filled</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+			<span class="k">if</span> <span class="p">(</span><span class="n">filled</span> <span class="o">==</span> <span class="n">PLATEX</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="c1">// 한줄 다 채우면</span>
+			<span class="p">{</span>
+				<span class="n">move_block</span><span class="p">(</span><span class="n">checky</span><span class="p">);</span> <span class="c1">// 위쪽 블록을 옮김</span>
+				<span class="n">game_score</span> <span class="o">+=</span> <span class="mi">10</span><span class="p">;</span>
+				<span class="n">dlines</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+			<span class="p">}</span>
+			<span class="k">else</span>
+				<span class="n">checky</span> <span class="o">-=</span> <span class="mi">1</span><span class="p">;</span> <span class="c1">// 아니면 윗줄 검사</span>
+		<span class="p">}</span>
+
+	<span class="p">}</span> <span class="k">while</span> <span class="p">(</span><span class="n">checky</span> <span class="o">&gt;=</span> <span class="n">blocky</span><span class="p">);</span>
+	<span class="k">if</span> <span class="p">(</span><span class="n">dlines</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="c1">// 지워진 라인이 한 개 이상이면</span>
+	<span class="p">{</span>
+		<span class="n">game_score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">dlines</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">4</span><span class="p">;</span>
+		<span class="n">deleted_lines</span> <span class="o">+=</span> <span class="n">dlines</span><span class="p">;</span>
+		<span class="n">game_level</span> <span class="o">=</span> <span class="n">deleted_lines</span> <span class="o">/</span> <span class="mi">4</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span> <span class="c1">// 게임 레벨 설정</span>
+		<span class="k">if</span> <span class="p">(</span><span class="n">game_level</span> <span class="o">&gt;</span> <span class="mi">9</span><span class="p">)</span>
+			<span class="n">game_level</span> <span class="o">=</span> <span class="mi">9</span><span class="p">;</span>
+		<span class="n">block_delay</span> <span class="o">=</span> <span class="mi">500</span> <span class="o">-</span> <span class="p">(</span><span class="mi">50</span> <span class="o">*</span> <span class="p">(</span><span class="n">game_level</span> <span class="o">-</span> <span class="mi">1</span><span class="p">));</span> <span class="c1">// 화면갱신 시간 조정</span>
+		<span class="n">print_score</span><span class="p">(</span><span class="n">game_score</span><span class="p">);</span>
+		<span class="n">print_level</span><span class="p">(</span><span class="n">game_level</span><span class="p">);</span>
+
+		<span class="k">if</span> <span class="p">(</span><span class="n">game_high_score</span> <span class="o">&lt;</span> <span class="n">game_score</span><span class="p">)</span>
+		<span class="p">{</span>
+			<span class="n">game_high_score</span> <span class="o">=</span> <span class="n">game_score</span><span class="p">;</span>
+		<span class="p">}</span>
+		<span class="n">print_high_score</span><span class="p">(</span><span class="n">game_high_score</span><span class="p">);</span>
+	<span class="p">}</span>
+	<span class="k">if</span> <span class="p">((</span><span class="n">checky</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="p">(</span><span class="n">filled</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">))</span>
+		<span class="k">return</span> <span class="mi">1</span><span class="p">;</span>
+	<span class="k">else</span>
+		<span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="-게임-오버-판정--블록이-화면-상단에-도달하면-게임-종료">✅ <strong>게임 오버 판정</strong> : 블록이 화면 상단에 도달하면 게임 종료</h3>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code>	<span class="k">if</span> <span class="p">((</span><span class="n">checky</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="p">(</span><span class="n">filled</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">))</span>
+		<span class="k">return</span> <span class="mi">1</span><span class="p">;</span>
+	<span class="k">else</span>
+		<span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="-최고-점수high-score--점수-저장-및-콘솔-화면에-출력">✅ <strong>최고 점수(High Score)</strong> : 점수 저장 및 콘솔 화면에 출력</h3>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">void</span> <span class="nf">print_high_score</span><span class="p">(</span><span class="kt">int</span> <span class="n">high_score</span><span class="p">)</span>
+<span class="p">{</span>
+	<span class="kt">char</span> <span class="n">buf</span><span class="p">[</span><span class="mi">10</span><span class="p">];</span>
+
+	<span class="n">sprintf</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="s">"%4d"</span><span class="p">,</span> <span class="n">high_score</span><span class="p">);</span>
+	<span class="n">print_at</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">buf</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="-next-블럭-표시--다음에-나올-블럭을-오른쪽-패널에-시각적으로-출력">✅ <strong>NEXT 블럭 표시</strong> : 다음에 나올 블럭을 오른쪽 패널에 시각적으로 출력</h3>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 다음에 블럭을 예상해서 출력</span>
+<span class="kt">void</span> <span class="nf">get_nextblock</span><span class="p">()</span>
+<span class="p">{</span>
+	<span class="c1">// 예고된 블록의 그림자를 지우고</span>
+	<span class="n">textcolor</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span> <span class="n">delete_block</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">next_block</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+
+	<span class="c1">// 예고된 블록을 랜덤으로 설정하고 출력</span>
+	<span class="n">next_block</span> <span class="o">=</span> <span class="n">rand</span><span class="p">()</span> <span class="o">%</span> <span class="mi">18</span><span class="p">;</span>
+	<span class="n">textcolor</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span> <span class="n">draw_block</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">next_block</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 다음 블럭 출력될 공간</span>
+<span class="kt">char</span><span class="o">*</span> <span class="n">nextblock</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+	<span class="s">"  NEXT Block "</span><span class="p">,</span>
+	<span class="s">"■■■■■■■■■■■■■■■■■ "</span><span class="p">,</span>
+	<span class="s">"■               ■ "</span><span class="p">,</span>
+	<span class="s">"■               ■ "</span><span class="p">,</span>
+	<span class="s">"■               ■ "</span><span class="p">,</span>
+	<span class="s">"■               ■ "</span><span class="p">,</span>
+	<span class="s">"■               ■ "</span><span class="p">,</span>
+	<span class="s">"■               ■ "</span><span class="p">,</span>
+	<span class="s">"■■■■■■■■■■■■■■■■■ "</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 다음 블럭, 초기화면, 점수 출력</span>
+<span class="kt">void</span> <span class="nf">init_screen</span><span class="p">()</span>
+<span class="p">{</span>
+	<span class="kt">int</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+	<span class="k">for</span> <span class="p">(</span><span class="n">n</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">9</span><span class="p">;</span> <span class="n">n</span><span class="o">++</span><span class="p">)</span>
+	<span class="p">{</span>
+		<span class="n">textcolor</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span> <span class="n">print_at</span><span class="p">(</span><span class="mi">18</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span> <span class="o">+</span> <span class="n">n</span><span class="p">,</span> <span class="n">nextblock</span><span class="p">[</span><span class="n">n</span><span class="p">]);</span> <span class="c1">// 다음 블록 예고</span>
+		<span class="n">textcolor</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span> <span class="n">print_at</span><span class="p">(</span><span class="mi">28</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span> <span class="o">+</span> <span class="n">n</span><span class="p">,</span> <span class="n">gamemenu</span><span class="p">[</span><span class="n">n</span><span class="p">]);</span> <span class="c1">// 게임 메뉴</span>
+	<span class="p">}</span>
+	<span class="n">textcolor</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span> <span class="n">print_at</span><span class="p">(</span><span class="mi">18</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="s">"     LEVEL : "</span><span class="p">);</span>
+	<span class="n">textcolor</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span> <span class="n">print_at</span><span class="p">(</span><span class="mi">18</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="s">"     SCORE : "</span><span class="p">);</span>
+	<span class="n">textcolor</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span> <span class="n">print_at</span><span class="p">(</span><span class="mi">18</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="s">"HIGH SCORE : "</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="-게임-시간-표시--플레이-타이머를-실시간으로-콘솔에-출력">✅ <strong>게임 시간 표시</strong> : 플레이 타이머를 실시간으로 콘솔에 출력</h3>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">void</span> <span class="nf">myClock</span><span class="p">()</span> <span class="p">{</span>
+	<span class="kt">int</span> <span class="n">hour</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">minute</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+	<span class="k">while</span> <span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+		<span class="k">if</span> <span class="p">(</span><span class="n">state</span> <span class="o">!=</span> <span class="n">GAMEOVER</span><span class="p">)</span> <span class="p">{</span>
+			<span class="n">second</span><span class="o">++</span><span class="p">;</span>
+
+			<span class="k">if</span> <span class="p">(</span><span class="n">second</span> <span class="o">==</span> <span class="mi">60</span><span class="p">)</span> <span class="p">{</span>
+				<span class="n">second</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+				<span class="n">minute</span><span class="o">++</span><span class="p">;</span>
+			<span class="p">}</span>
+
+			<span class="k">if</span> <span class="p">(</span><span class="n">minute</span> <span class="o">==</span> <span class="mi">60</span><span class="p">)</span> <span class="p">{</span>
+				<span class="n">minute</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+				<span class="n">hour</span><span class="o">++</span><span class="p">;</span>
+			<span class="p">}</span>
+
+			<span class="k">if</span> <span class="p">(</span><span class="n">hour</span> <span class="o">==</span> <span class="mi">24</span><span class="p">)</span> <span class="p">{</span>
+				<span class="n">hour</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+			<span class="p">}</span>
+
+			<span class="n">gotoxy</span><span class="p">(</span><span class="mi">36</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+			<span class="n">printf</span><span class="p">(</span><span class="s">"%02d:%02d:%02d"</span><span class="p">,</span> <span class="n">hour</span><span class="p">,</span> <span class="n">minute</span><span class="p">,</span> <span class="n">second</span><span class="p">);</span>
+			<span class="n">Sleep</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+
+			<span class="k">for</span> <span class="p">(</span><span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="n">minute</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+				<span class="k">if</span> <span class="p">(</span><span class="n">game_score</span> <span class="o">&lt;=</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span> <span class="p">{</span>
+					<span class="n">textcolor</span><span class="p">(</span><span class="mi">12</span><span class="p">);</span>
+					<span class="n">print_at</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="s">"※ GAME OVER ※"</span><span class="p">);</span>
+					<span class="n">state</span> <span class="o">=</span> <span class="n">GAMEOVER</span><span class="p">;</span>
+					<span class="k">break</span><span class="p">;</span>
+				<span class="p">}</span>
+			<span class="p">}</span>
+		<span class="p">}</span>
+		<span class="k">else</span> <span class="p">{</span>
+			<span class="k">if</span> <span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="n">ENTER</span><span class="p">)</span> <span class="p">{</span>
+				<span class="n">hour</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+				<span class="n">minute</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+				<span class="n">second</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+			<span class="p">}</span>
+		<span class="p">}</span>
+	<span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">HANDLE</span> <span class="n">hClockThread</span> <span class="o">=</span> <span class="n">CreateThread</span><span class="p">(</span><span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="n">LPTHREAD_START_ROUTINE</span><span class="p">)</span><span class="n">myClock</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="-게임-레벨-및-속도-조절--점수-또는-라인-수에-따라-자동으로-속도-증가">✅ <strong>게임 레벨 및 속도 조절</strong> : 점수 또는 라인 수에 따라 자동으로 속도 증가</h3>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">if</span> <span class="p">(</span><span class="n">dlines</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="c1">// 지워진 라인이 한 개 이상이면</span>
+<span class="p">{</span>
+    <span class="n">game_score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">dlines</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">4</span><span class="p">;</span>   <span class="c1">// 추가 점수</span>
+    <span class="n">deleted_lines</span> <span class="o">+=</span> <span class="n">dlines</span><span class="p">;</span>           <span class="c1">// 지워진 라인 수 누적</span>
+    <span class="n">game_level</span> <span class="o">=</span> <span class="n">deleted_lines</span> <span class="o">/</span> <span class="mi">4</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span> <span class="c1">// 레벨 계산 (4라인마다 1레벨 증가)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">game_level</span> <span class="o">&gt;</span> <span class="mi">9</span><span class="p">)</span>
+        <span class="n">game_level</span> <span class="o">=</span> <span class="mi">9</span><span class="p">;</span>               <span class="c1">// 최대 레벨 제한</span>
+    <span class="n">block_delay</span> <span class="o">=</span> <span class="mi">500</span> <span class="o">-</span> <span class="p">(</span><span class="mi">50</span> <span class="o">*</span> <span class="p">(</span><span class="n">game_level</span> <span class="o">-</span> <span class="mi">1</span><span class="p">));</span> <span class="c1">// 블록 떨어지는 속도 조절</span>
+    <span class="n">print_score</span><span class="p">(</span><span class="n">game_score</span><span class="p">);</span>          <span class="c1">// 점수 출력</span>
+    <span class="n">print_level</span><span class="p">(</span><span class="n">game_level</span><span class="p">);</span>          <span class="c1">// 레벨 출력</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">game_high_score</span> <span class="o">&lt;</span> <span class="n">game_score</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">game_high_score</span> <span class="o">=</span> <span class="n">game_score</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="n">print_high_score</span><span class="p">(</span><span class="n">game_high_score</span><span class="p">);</span> <span class="c1">// 최고 점수 출력</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="-텍스트-색상-적용--블럭과-ui-텍스트에-색상을-입혀-가독성-향상">✅ <strong>텍스트 색상 적용</strong> : 블럭과 UI 텍스트에 색상을 입혀 가독성 향상</h3>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 텍스트 색상을 변경하는 함수</span>
+<span class="c1">// 윈도우즈 헤더파일 사용</span>
+<span class="kt">void</span> <span class="nf">textcolor</span><span class="p">(</span><span class="kt">int</span> <span class="n">color_number</span><span class="p">)</span> <span class="p">{</span>
+	<span class="n">SetConsoleTextAttribute</span><span class="p">(</span><span class="n">GetStdHandle</span><span class="p">(</span><span class="n">STD_OUTPUT_HANDLE</span><span class="p">),</span> <span class="n">color_number</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 색상을 나타내는 열거형 구조체</span>
+<span class="k">typedef</span> <span class="k">enum</span> <span class="n">Color</span> <span class="p">{</span>
+	<span class="n">GRAY</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span>
+	<span class="n">WHITE</span> <span class="o">=</span> <span class="mi">15</span>
+<span class="p">}</span> <span class="n">COLOR</span><span class="p">;</span>
+</code></pre></div></div>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 색상을 유지하면서 "■"을 출력하는 함수</span>
+<span class="kt">void</span> <span class="nf">colorRetention</span><span class="p">(</span><span class="kt">int</span> <span class="n">colorType</span><span class="p">)</span> <span class="p">{</span>
+	<span class="c1">// 만약 colorType이 1이면</span>
+	<span class="k">if</span> <span class="p">(</span><span class="n">colorType</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+		<span class="n">textcolor</span><span class="p">(</span><span class="n">GRAY</span><span class="p">);</span> <span class="c1">// 텍스트 색상을 회색(GRAY)으로 변경</span>
+		<span class="n">printf</span><span class="p">(</span><span class="s">"■"</span><span class="p">);</span>    <span class="c1">// "■" 출력</span>
+		<span class="n">textcolor</span><span class="p">(</span><span class="n">WHITE</span><span class="p">);</span> <span class="c1">// 텍스트 색상을 흰색(WHITE)으로 변경</span>
+	<span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="-제한-시간--제한-시간-안에-목표-점수-미달-시-게임-종료">✅ <strong>제한 시간</strong> : 제한 시간 안에 목표 점수 미달 시 게임 종료</h3>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for</span> <span class="p">(</span><span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="n">minute</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">game_score</span> <span class="o">&lt;=</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span> <span class="p">{</span>     <span class="c1">// 제한 시간(분)마다 목표 점수 체크</span>
+        <span class="n">textcolor</span><span class="p">(</span><span class="mi">12</span><span class="p">);</span>
+        <span class="n">print_at</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="s">"※ GAME OVER ※"</span><span class="p">);</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">GAMEOVER</span><span class="p">;</span>            <span class="c1">// 게임 종료 상태로 변경</span>
+        <span class="k">break</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="-그림자-블럭--블럭이-떨어질-위치를-미리-보여주어-사용자가-착지-위치를-판단할-수-있습니다">✅ <strong>그림자 블럭</strong> : 블럭이 떨어질 위치를 미리 보여주어 사용자가 착지 위치를 판단할 수 있습니다.</h3>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 블록 그리기</span>
+<span class="kt">void</span> <span class="nf">draw_block</span><span class="p">(</span><span class="kt">int</span> <span class="n">sx</span><span class="p">,</span> <span class="kt">int</span> <span class="n">sy</span><span class="p">,</span> <span class="kt">int</span> <span class="n">btype</span><span class="p">,</span> <span class="kt">int</span> <span class="n">rotation</span><span class="p">)</span>
+<span class="p">{</span>
+	<span class="kt">int</span> <span class="n">bx</span><span class="p">,</span> <span class="n">by</span><span class="p">;</span>
+
+	<span class="k">for</span> <span class="p">(</span><span class="n">by</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">by</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">;</span> <span class="n">by</span><span class="o">++</span><span class="p">)</span> <span class="c1">// 블록내부 y축</span>
+		<span class="k">for</span> <span class="p">(</span><span class="n">bx</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">bx</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">;</span> <span class="n">bx</span><span class="o">++</span><span class="p">)</span> <span class="c1">// 블록내부 x축</span>
+			<span class="k">if</span> <span class="p">(</span><span class="n">tet_block</span><span class="p">[</span><span class="n">btype</span><span class="p">][</span><span class="n">rotation</span><span class="p">][</span><span class="n">by</span><span class="p">][</span><span class="n">bx</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="c1">// 값이 1인 위치에</span>
+				<span class="n">PUT_BS</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">sx</span> <span class="o">+</span> <span class="n">bx</span><span class="p">),</span> <span class="n">sy</span> <span class="o">+</span> <span class="n">by</span><span class="p">);</span> <span class="c1">// 검은 블록</span>
+
+	<span class="c1">// 그림자 블록 그리기</span>
+	<span class="k">if</span> <span class="p">(</span><span class="n">sx</span> <span class="o">!=</span> <span class="mi">20</span> <span class="o">||</span> <span class="n">sy</span> <span class="o">!=</span> <span class="mi">8</span><span class="p">)</span> <span class="p">{</span>
+		<span class="k">if</span> <span class="p">(</span><span class="n">can_move</span><span class="p">(</span><span class="n">sx</span><span class="p">,</span> <span class="n">sy</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">btype</span><span class="p">,</span> <span class="n">rotation</span><span class="p">))</span> <span class="p">{</span>
+			<span class="n">shadow_blockx</span> <span class="o">=</span> <span class="n">sx</span><span class="p">;</span> <span class="c1">// 그림자의 x좌표는 현재 블록의 x좌표와 동일하게 설정</span>
+			<span class="n">shadow_blocky</span> <span class="o">=</span> <span class="n">sy</span><span class="p">;</span>
+
+			<span class="k">while</span> <span class="p">(</span><span class="n">can_move</span><span class="p">(</span><span class="n">shadow_blockx</span><span class="p">,</span> <span class="n">shadow_blocky</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">btype</span><span class="p">,</span> <span class="n">rotation</span><span class="p">))</span> <span class="p">{</span>
+				<span class="n">shadow_blocky</span><span class="o">++</span><span class="p">;</span> <span class="c1">// 그림자를 아래로 이동</span>
+			<span class="p">}</span>
+
+			<span class="c1">// 메뉴 창 영역을 벗어나는지 확인 후 그리기</span>
+			<span class="k">for</span> <span class="p">(</span><span class="n">by</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">by</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">;</span> <span class="n">by</span><span class="o">++</span><span class="p">)</span>
+				<span class="k">for</span> <span class="p">(</span><span class="n">bx</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">bx</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">;</span> <span class="n">bx</span><span class="o">++</span><span class="p">)</span>
+					<span class="k">if</span> <span class="p">(</span><span class="n">tet_block</span><span class="p">[</span><span class="n">btype</span><span class="p">][</span><span class="n">rotation</span><span class="p">][</span><span class="n">by</span><span class="p">][</span><span class="n">bx</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
+						<span class="n">PUT_SS</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">shadow_blockx</span> <span class="o">+</span> <span class="n">bx</span><span class="p">),</span> <span class="n">shadow_blocky</span> <span class="o">+</span> <span class="n">by</span><span class="p">);</span>
+		<span class="p">}</span>
+	<span class="p">}</span>
+
+<span class="p">}</span>
+
+<span class="c1">// 블록 지우기</span>
+<span class="kt">void</span> <span class="nf">delete_block</span><span class="p">(</span><span class="kt">int</span> <span class="n">sx</span><span class="p">,</span> <span class="kt">int</span> <span class="n">sy</span><span class="p">,</span> <span class="kt">int</span> <span class="n">btype</span><span class="p">,</span> <span class="kt">int</span> <span class="n">rotation</span><span class="p">)</span>
+<span class="p">{</span>
+	<span class="kt">int</span> <span class="n">bx</span><span class="p">,</span> <span class="n">by</span><span class="p">;</span>
+
+	<span class="k">for</span> <span class="p">(</span><span class="n">by</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">by</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">;</span> <span class="n">by</span><span class="o">++</span><span class="p">)</span> <span class="c1">// 블록내부 y축</span>
+		<span class="k">for</span> <span class="p">(</span><span class="n">bx</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">bx</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">;</span> <span class="n">bx</span><span class="o">++</span><span class="p">)</span> <span class="c1">// 블록내부 x축</span>
+			<span class="k">if</span> <span class="p">(</span><span class="n">tet_block</span><span class="p">[</span><span class="n">btype</span><span class="p">][</span><span class="n">rotation</span><span class="p">][</span><span class="n">by</span><span class="p">][</span><span class="n">bx</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="c1">// 값이 1인 위치에</span>
+				<span class="n">print_at</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">sx</span> <span class="o">+</span> <span class="n">bx</span><span class="p">),</span> <span class="n">sy</span> <span class="o">+</span> <span class="n">by</span><span class="p">,</span> <span class="s">"  "</span><span class="p">);</span> <span class="c1">// 공백 출력</span>
+
+	<span class="c1">// 그림자 블럭 삭제</span>
+	<span class="k">if</span> <span class="p">(</span><span class="n">sx</span> <span class="o">!=</span> <span class="mi">20</span> <span class="o">||</span> <span class="n">sy</span> <span class="o">!=</span> <span class="mi">8</span><span class="p">)</span> <span class="p">{</span>
+		<span class="n">shadow_blockx</span> <span class="o">=</span> <span class="n">sx</span><span class="p">;</span> <span class="c1">// 그림자의 x좌표는 현재 블록의 x좌표와 동일하게 설정</span>
+		<span class="n">shadow_blocky</span> <span class="o">=</span> <span class="n">sy</span><span class="p">;</span>
+
+		<span class="k">while</span> <span class="p">(</span><span class="n">can_move</span><span class="p">(</span><span class="n">shadow_blockx</span><span class="p">,</span> <span class="n">shadow_blocky</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">btype</span><span class="p">,</span> <span class="n">rotation</span><span class="p">))</span> <span class="p">{</span>
+			<span class="n">shadow_blocky</span><span class="o">++</span><span class="p">;</span> <span class="c1">// 그림자를 아래로 이동</span>
+		<span class="p">}</span>
+
+		<span class="k">for</span> <span class="p">(</span><span class="n">by</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">by</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">;</span> <span class="n">by</span><span class="o">++</span><span class="p">)</span>
+			<span class="k">for</span> <span class="p">(</span><span class="n">bx</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">bx</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">;</span> <span class="n">bx</span><span class="o">++</span><span class="p">)</span>
+				<span class="k">if</span> <span class="p">(</span><span class="n">tet_block</span><span class="p">[</span><span class="n">btype</span><span class="p">][</span><span class="n">rotation</span><span class="p">][</span><span class="n">by</span><span class="p">][</span><span class="n">bx</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
+					<span class="n">print_at</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">shadow_blockx</span> <span class="o">+</span> <span class="n">bx</span><span class="p">),</span> <span class="n">shadow_blocky</span> <span class="o">+</span> <span class="n">by</span><span class="p">,</span> <span class="s">"  "</span><span class="p">);</span> <span class="c1">// 블록을 삭제하는 함수 호출 (적절한 함수명으로 변경 필요)</span>
+	<span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h2 id="디버깅-게임-시간-표시-시-메인-루프-정지-에러">디버깅 [게임 시간 표시 시 메인 루프 정지 에러]</h2>
+<p>게임 내 시간을 표시하는 코드를 추가 중에 게임 시작시 콘솔창이 멈추는 에러가 발생</p>
+
+<h3 id="점유된-스레드">점유된 스레드</h3>
+<video src="C:/khm35/OneDrive/Desktop/Github Page Blog/C/그냥 호출.mp4" controls=""></video>
+
+<p>게임 내 시간을 표시하기 위해 myClock() 함수를 호출했을 때, 해당 함수 내부의 무한 루프가 메인 스레드를 점유해버림</p>
+
+<p><img src="/image/2025-08-12-Tetris/쓰레드 코드.png" alt="쓰레드 코드" /></p>
+
+<p>myClock() 함수를 메인 루프와 동시에 실행할 수 있도록, CreateThread()를 사용하여 별도의 스레드로 실행되도록 수정<br /></p>
+
+<p>이를 통해 메인 스레드는 게임 진행(입력·이동·화면 갱신)을 담당하고, 보조 스레드는 경과 시간을 독립적으로 측정 및 출력하게 됨</p>
+
+<h3 id="정상적으로-실행되는-스레드">정상적으로 실행되는 스레드</h3>
+<video src="C:/khm35/OneDrive/Desktop/Github Page Blog/C/스레드 호출.mp4" controls=""></video>
+
+<!-- ```c
+// myClock 함수를 쓰레드로 실행
+HANDLE hClockThread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)myClock, NULL, 0, NULL);
+``` -->
+
+<h2 id="실행-화면">실행 화면</h2>
+
+<h3 id="시작화면">시작화면</h3>
+
+<p><img src="/image/2025-08-12-Tetris/Tetris_Game 콘솔창 메인 실행 창.png" alt="Tetris_Game 콘솔창 메인 실행 창" /></p>
+
+<h3 id="게임-중-화면">게임 중 화면</h3>
+
+<p><img src="/image/2025-08-12-Tetris/Tetris_Game 실행 화면.png" alt="Tetris_Game 실행 화면" /></p>
+
+        
+
+        
+          <div class="post-tags">
+            <span class="post-tags__badge">Tag</span>
+            
+              <span class="post-tags__item">프로젝트</span>
+            
+          </div>
+        
+
+        <div class="post-author-card">
+          <div class="post-author-card__info">
+            <a href="/" class="post-author-card__name">Kang Humin</a>
+            <p class="post-author-card__bio">AI · Security 기술 블로그</p>
+          </div>
+          
+            <a href="/">
+              <img class="post-author-card__avatar" src="/assets/images/profile.png" alt="Kang Humin">
+            </a>
+          
+        </div>
+      </section>
+    </div>
+
+    
+      <div class="page__comments">
+  
+  
+      <h4 class="page__comments-title">댓글남기기</h4>
+      <section id="disqus_thread"></section>
+    
+</div>
+
+    
+  </article>
+</div>
+</div>
+    <footer class="personal-footer">
+      <a href="/">© 2026 Kang Humin</a>
+      <div><a href="/blog/">All Posts</a><a href="/feed.xml">RSS</a><a href="https://github.com/EncryH">GitHub</a></div>
+      
+      
+      <span class="personal-visitor-counter" data-visitor-site="https://encryh.github.io" data-visitor-snapshot-at="2026-12-03T08:48:19+09:00" data-visitor-snapshot-today="1">오늘 방문자 —</span>
+      
+    </footer>
+    
+      <script src="/assets/js/visitor-counter.js?v=1797596109" async></script>
+    
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+<script src="/assets/js/lunr/lunr.min.js"></script>
+<script src="/assets/js/lunr/lunr-store.js"></script>
+<script src="/assets/js/lunr/lunr-en.js"></script>
+
+
+
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQNMXJ0Q8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JQNMXJ0Q8Y', { 'anonymize_ip': false});
+</script>
+
+
+
+
+
+
+    
+  <script>
+    var disqus_config = function () {
+      this.page.url = "https://encryh.github.io/c/Tetris/";  /* Replace PAGE_URL with your page's canonical URL variable */
+      this.page.identifier = "/c/Tetris"; /* Replace PAGE_IDENTIFIER with your page's unique identifier variable */
+    };
+    (function() { /* DON'T EDIT BELOW THIS LINE */
+      var d = document, s = d.createElement('script');
+      s.src = 'https://EncryH.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+  
+
+
+
+
+    <script src="/assets/js/personal.js?v=1797596109" defer></script>
+  </body>
+</html>

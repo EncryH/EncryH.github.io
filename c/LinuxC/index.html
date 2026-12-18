@@ -1,0 +1,384 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="ko-KR" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>[Linux] GCC를 이용한 C 프로그램 컴파일 과정 실습 | EncryH.blog</title>
+<meta name="description" content="1. GCC란 무엇인가 GCC(GNU Compiler Collection)는 C, C++, Java 등 다양한 프로그래밍 언어를 컴파일할 수 있는 컴파일러이다.">
+
+
+  <meta name="author" content="Kang Humin">
+  
+  <meta property="article:author" content="Kang Humin">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="EncryH.blog">
+<meta property="og:title" content="[Linux] GCC를 이용한 C 프로그램 컴파일 과정 실습">
+<meta property="og:url" content="https://encryh.github.io/c/LinuxC/">
+
+
+  <meta property="og:description" content="1. GCC란 무엇인가 GCC(GNU Compiler Collection)는 C, C++, Java 등 다양한 프로그래밍 언어를 컴파일할 수 있는 컴파일러이다.">
+
+
+
+  <meta property="og:image" content="https://encryh.github.io/image/2026-01-01-LinuxC/%EC%BB%B4%ED%8C%8C%EC%9D%BC%EA%B3%BC%EC%A0%95.png">
+
+
+
+
+
+  <meta property="article:published_time" content="2026-01-01T16:10:00+09:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://encryh.github.io/c/LinuxC/">
+
+
+
+
+
+
+
+
+
+
+
+  <meta name="naver-site-verification" content="3c15c6d78f6cd1cbe01cad2c8d186ed9c12876b5">
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="EncryH.blog Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png?v=1">
+
+<!-- Pretendard font -->
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<!-- end custom head snippets -->
+
+    <link rel="stylesheet" href="/assets/css/personal.css?v=1797596109">
+    
+  </head>
+  <body class="personal-site layout--single">
+    <a class="personal-skip" href="#main">본문 바로가기</a>
+    <header class="personal-header">
+      <a class="personal-logo" href="/" aria-label="KangHumin 홈">KangHumin<span>.</span></a>
+      <nav class="personal-nav" aria-label="주 메뉴">
+        <a href="/about/">About</a>
+        <a href="/projects/">Projects</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/research/">Research</a>
+      </nav>
+      <nav class="personal-socials" aria-label="소셜 프로필">
+        
+        
+          
+          
+          <a class="personal-social" href="https://github.com/EncryH" aria-label="GitHub 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.09c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+              
+          </a>
+          
+        
+          
+          
+          <a class="personal-social" href="https://www.linkedin.com/in/%ED%9B%84%EB%AF%BC-%EA%B0%95-b278b03b5/" aria-label="LinkedIn 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg>
+              
+          </a>
+          
+        
+          
+          
+          <a class="personal-social" href="https://instagram.com/h07zzm" aria-label="Instagram 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs><linearGradient id="header-instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFDC80"/><stop offset="25%" stop-color="#FCAF45"/><stop offset="50%" stop-color="#E1306C"/><stop offset="75%" stop-color="#C13584"/><stop offset="100%" stop-color="#5851DB"/></linearGradient></defs>
+                <rect width="24" height="24" rx="5.5" fill="url(#header-instagram-gradient)"/>
+                <rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="3.4" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="16.5" cy="7.5" r="1.1" fill="#fff"/>
+              </svg>
+            
+          </a>
+          
+        
+      </nav>
+    </header>
+    <div class="initial-content">
+
+
+
+
+  
+    
+
+
+
+<nav class="breadcrumbs">
+  <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+    
+    
+    
+      
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
+
+          <meta itemprop="position" content="1" />
+        </li>
+        <span class="sep">/</span>
+      
+      
+        
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          
+            
+            <a href="/blog/?category=C" itemprop="item"><span itemprop="name">C</span></a>
+          
+          <meta itemprop="position" content="2" />
+        </li>
+        <span class="sep">/</span>
+      
+    
+      
+      
+        <li class="current">[Linux] GCC를 이용한 C 프로그램 컴파일 과정 실습</li>
+      
+    
+  </ol>
+</nav>
+
+  
+
+
+<div id="main" role="main">
+  
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="[Linux] GCC를 이용한 C 프로그램 컴파일 과정 실습">
+    <meta itemprop="description" content="1. GCC란 무엇인가GCC(GNU Compiler Collection)는 C, C++, Java 등 다양한 프로그래밍 언어를 컴파일할 수 있는 컴파일러이다.">
+    <meta itemprop="datePublished" content="2026-01-01T16:10:00+09:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header class="page__header-tistory">
+          
+            <span class="page__category-label">C</span>
+          
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://encryh.github.io/c/LinuxC/" itemprop="url">[Linux] GCC를 이용한 C 프로그램 컴파일 과정 실습
+</a>
+          </h1>
+          <div class="page__header-meta">
+            <span class="page__header-author">Kang Humin</span>
+            
+              <span class="page__header-sep">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+              <span class="page__header-date">2026. 1. 1. 16:10</span>
+            
+          </div>
+          <hr class="page__header-divider">
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc">
+              <details class="toc__toggle" open>
+                <summary class="nav__title"><i class="fas fa-file-alt"></i> 목차</summary>
+                <ul class="toc__menu"><li><a href="#1-gcc란-무엇인가">1. GCC란 무엇인가</a></li><li><a href="#2-c-소스-파일-생성">2. C 소스 파일 생성</a></li><li><a href="#3-vi-편집기를-이용한-코드-작성">3. vi 편집기를 이용한 코드 작성</a></li><li><a href="#4-gcc를-이용한-컴파일">4. GCC를 이용한 컴파일</a></li><li><a href="#5-프로그램-실행">5. 프로그램 실행</a></li><li><a href="#6-컴파일-과정">6. 컴파일 과정</a></li><li><a href="#7-정리">7. 정리</a></li></ul>
+              </details>
+            </nav>
+          </aside>
+        
+        <h1 id="1-gcc란-무엇인가">1. GCC란 무엇인가</h1>
+<p>GCC(GNU Compiler Collection)는 C, C++, Java 등 다양한 프로그래밍 언어를 컴파일할 수 있는 컴파일러이다.</p>
+
+<p>리눅스 환경에서 C 프로그램을 컴파일할 때 가장 널리 사용되며, GCC를 이용하면 C 소스 코드를 컴파일하여 실행 가능한 프로그램으로 변환할 수 있다.</p>
+
+<h1 id="2-c-소스-파일-생성">2. C 소스 파일 생성</h1>
+<p>리눅스에서는 터미널을 이용하여 C 소스 파일을 생성할 수 있다.</p>
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">vi</span> <span class="n">hello</span><span class="p">.</span><span class="n">c</span>
+</code></pre></div></div>
+<p>위 명령어를 실행하면 vi 편집기가 실행되는데 hello.c 파일을 생성하거나 열 수 있다.</p>
+
+<h1 id="3-vi-편집기를-이용한-코드-작성">3. vi 편집기를 이용한 코드 작성</h1>
+<p>vi 편집기에서 코드를 작성하기 위해서는 Insert 모드로 전환해야 하는데, <code class="language-plaintext highlighter-rouge">i</code>키를 누르면 입력모드로 전환된다.</p>
+
+<p>이후 다음과 같이 C 코드를 작성한다.</p>
+
+<p><img src="/image/2026-01-01-LinuxC/helloc.png" alt="helloc" /></p>
+
+<p>코드 작성이 끝나면 ESC 키를 눌러 명령 모드로 전환한 뒤 <code class="language-plaintext highlighter-rouge">:wq</code>  명령어로 저장한다.</p>
+
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">w</span> <span class="err">→</span> <span class="n">write</span> <span class="p">(</span><span class="err">저장</span><span class="p">)</span>
+<span class="n">q</span> <span class="err">→</span> <span class="n">quit</span> <span class="p">(</span><span class="err">종료</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h1 id="4-gcc를-이용한-컴파일">4. GCC를 이용한 컴파일</h1>
+<p>작성한 C 프로그램을 GCC로 컴파일한다.</p>
+
+<p><img src="/image/2026-01-01-LinuxC/a.out.png" alt="a.out" /></p>
+
+<p>컴파일이 완료되면 기본적으로 <code class="language-plaintext highlighter-rouge">a.out</code> 실행 파일이 생성된다.</p>
+
+<h1 id="5-프로그램-실행">5. 프로그램 실행</h1>
+<p>생성된 실행 파일을 <code class="language-plaintext highlighter-rouge">./</code> 명령어를 사용해서 실행한다.</p>
+
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="err">리눅스에서</span> <span class="p">.</span><span class="o">/</span> <span class="err">는</span> <span class="err">현재</span> <span class="err">디렉터리</span><span class="p">(</span><span class="n">Current</span> <span class="n">Directory</span><span class="p">)</span> <span class="err">를</span> <span class="err">의미한다</span><span class="p">.</span> <span class="err">즉</span><span class="p">,</span> <span class="err">현재</span> <span class="err">디렉터리에</span> <span class="err">있는</span> <span class="err">실행</span> <span class="err">파일을</span> <span class="err">실행하라는</span> <span class="err">의미이다</span><span class="p">.</span>
+</code></pre></div></div>
+
+<p><img src="/image/2026-01-01-LinuxC/실행결과출력.png" alt="실행결과출력" /></p>
+
+<p>위 사진처럼 <code class="language-plaintext highlighter-rouge">./a.out</code>를 사용해서 <code class="language-plaintext highlighter-rouge">hello.c</code>에 작성하였던 코드의 결과가 출력된다.</p>
+
+<h1 id="6-컴파일-과정">6. 컴파일 과정</h1>
+<p><img src="/image/2026-01-01-LinuxC/컴파일과정.png" alt="컴파일과정" /></p>
+
+<h1 id="7-정리">7. 정리</h1>
+<p>리눅스 환경에서 <code class="language-plaintext highlighter-rouge">vi 편집기</code>를 이용하여 C 소스 코드를 작성하고, <code class="language-plaintext highlighter-rouge">GCC</code> 컴파일러를 활용해 프로그램을 컴파일 및 실행하는 과정을 수행하였다. 이를 통해 C 프로그램이 소스 코드에서 시작하여 전처리, 컴파일, 어셈블, 링킹 과정을 거쳐 실행 파일로 생성되고 실제로 실행되는 전체 빌드 과정을 이해할 수 있었다.</p>
+
+        
+
+        
+          <div class="post-tags">
+            <span class="post-tags__badge">Tag</span>
+            
+              <span class="post-tags__item">C,</span>
+            
+              <span class="post-tags__item">Linux</span>
+            
+          </div>
+        
+
+        <div class="post-author-card">
+          <div class="post-author-card__info">
+            <a href="/" class="post-author-card__name">Kang Humin</a>
+            <p class="post-author-card__bio">AI · Security 기술 블로그</p>
+          </div>
+          
+            <a href="/">
+              <img class="post-author-card__avatar" src="/assets/images/profile.png" alt="Kang Humin">
+            </a>
+          
+        </div>
+      </section>
+    </div>
+
+    
+      <div class="page__comments">
+  
+  
+      <h4 class="page__comments-title">댓글남기기</h4>
+      <section id="disqus_thread"></section>
+    
+</div>
+
+    
+  </article>
+</div>
+</div>
+    <footer class="personal-footer">
+      <a href="/">© 2026 Kang Humin</a>
+      <div><a href="/blog/">All Posts</a><a href="/feed.xml">RSS</a><a href="https://github.com/EncryH">GitHub</a></div>
+      
+      
+      <span class="personal-visitor-counter" data-visitor-site="https://encryh.github.io" data-visitor-snapshot-at="2026-12-03T08:48:19+09:00" data-visitor-snapshot-today="1">오늘 방문자 —</span>
+      
+    </footer>
+    
+      <script src="/assets/js/visitor-counter.js?v=1797596109" async></script>
+    
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+<script src="/assets/js/lunr/lunr.min.js"></script>
+<script src="/assets/js/lunr/lunr-store.js"></script>
+<script src="/assets/js/lunr/lunr-en.js"></script>
+
+
+
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQNMXJ0Q8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JQNMXJ0Q8Y', { 'anonymize_ip': false});
+</script>
+
+
+
+
+
+
+    
+  <script>
+    var disqus_config = function () {
+      this.page.url = "https://encryh.github.io/c/LinuxC/";  /* Replace PAGE_URL with your page's canonical URL variable */
+      this.page.identifier = "/c/LinuxC"; /* Replace PAGE_IDENTIFIER with your page's unique identifier variable */
+    };
+    (function() { /* DON'T EDIT BELOW THIS LINE */
+      var d = document, s = d.createElement('script');
+      s.src = 'https://EncryH.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+  
+
+
+
+
+    <script src="/assets/js/personal.js?v=1797596109" defer></script>
+  </body>
+</html>

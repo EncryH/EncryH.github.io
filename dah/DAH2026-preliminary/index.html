@@ -1,0 +1,822 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="ko-KR" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>[DAH 2026] 국방 AI 방산 UAV 도메인 공격·방어 에이전트 설계 | EncryH.blog</title>
+<meta name="description" content="1. 참여 배경">
+
+
+  <meta name="author" content="Kang Humin">
+  
+  <meta property="article:author" content="Kang Humin">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="EncryH.blog">
+<meta property="og:title" content="[DAH 2026] 국방 AI 방산 UAV 도메인 공격·방어 에이전트 설계">
+<meta property="og:url" content="https://encryh.github.io/dah/DAH2026-preliminary/">
+
+
+  <meta property="og:description" content="1. 참여 배경">
+
+
+
+  <meta property="og:image" content="https://encryh.github.io/image/2026-07-27-DAH2026-preliminary/attack-agent-architecture.png">
+
+
+
+
+
+  <meta property="article:published_time" content="2026-07-27T23:40:00+09:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://encryh.github.io/dah/DAH2026-preliminary/">
+
+
+
+
+
+
+
+
+
+
+
+  <meta name="naver-site-verification" content="3c15c6d78f6cd1cbe01cad2c8d186ed9c12876b5">
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="EncryH.blog Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png?v=1">
+
+<!-- Pretendard font -->
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<!-- end custom head snippets -->
+
+    <link rel="stylesheet" href="/assets/css/personal.css?v=1797596109">
+    
+  </head>
+  <body class="personal-site layout--single">
+    <a class="personal-skip" href="#main">본문 바로가기</a>
+    <header class="personal-header">
+      <a class="personal-logo" href="/" aria-label="KangHumin 홈">KangHumin<span>.</span></a>
+      <nav class="personal-nav" aria-label="주 메뉴">
+        <a href="/about/">About</a>
+        <a href="/projects/">Projects</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/research/">Research</a>
+      </nav>
+      <nav class="personal-socials" aria-label="소셜 프로필">
+        
+        
+          
+          
+          <a class="personal-social" href="https://github.com/EncryH" aria-label="GitHub 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.09c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+              
+          </a>
+          
+        
+          
+          
+          <a class="personal-social" href="https://www.linkedin.com/in/%ED%9B%84%EB%AF%BC-%EA%B0%95-b278b03b5/" aria-label="LinkedIn 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg>
+              
+          </a>
+          
+        
+          
+          
+          <a class="personal-social" href="https://instagram.com/h07zzm" aria-label="Instagram 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs><linearGradient id="header-instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFDC80"/><stop offset="25%" stop-color="#FCAF45"/><stop offset="50%" stop-color="#E1306C"/><stop offset="75%" stop-color="#C13584"/><stop offset="100%" stop-color="#5851DB"/></linearGradient></defs>
+                <rect width="24" height="24" rx="5.5" fill="url(#header-instagram-gradient)"/>
+                <rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="3.4" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="16.5" cy="7.5" r="1.1" fill="#fff"/>
+              </svg>
+            
+          </a>
+          
+        
+      </nav>
+    </header>
+    <div class="initial-content">
+
+
+
+
+  
+    
+
+
+
+<nav class="breadcrumbs">
+  <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+    
+    
+    
+      
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
+
+          <meta itemprop="position" content="1" />
+        </li>
+        <span class="sep">/</span>
+      
+      
+        
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          
+            
+            <a href="/blog/?category=DAH" itemprop="item"><span itemprop="name">DAH</span></a>
+          
+          <meta itemprop="position" content="2" />
+        </li>
+        <span class="sep">/</span>
+      
+    
+      
+      
+        <li class="current">[DAH 2026] 국방 AI 방산 UAV 도메인 공격·방어 에이전트 설계</li>
+      
+    
+  </ol>
+</nav>
+
+  
+
+
+<div id="main" role="main">
+  
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="[DAH 2026] 국방 AI 방산 UAV 도메인 공격·방어 에이전트 설계">
+    <meta itemprop="description" content="1. 참여 배경">
+    <meta itemprop="datePublished" content="2026-07-27T23:40:00+09:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header class="page__header-tistory">
+          
+            <span class="page__category-label">DAH</span>
+          
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://encryh.github.io/dah/DAH2026-preliminary/" itemprop="url">[DAH 2026] 국방 AI 방산 UAV 도메인 공격·방어 에이전트 설계
+</a>
+          </h1>
+          <div class="page__header-meta">
+            <span class="page__header-author">Kang Humin</span>
+            
+              <span class="page__header-sep">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+              <span class="page__header-date">2026. 7. 27. 23:40</span>
+            
+          </div>
+          <hr class="page__header-divider">
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc">
+              <details class="toc__toggle" open>
+                <summary class="nav__title"><i class="fas fa-file-alt"></i> 목차</summary>
+                <ul class="toc__menu"><li><a href="#1-참여-배경">1. 참여 배경</a></li><li><a href="#2-도메인-이해--방산-무인체계">2. 도메인 이해 — 방산 무인체계</a></li><li><a href="#3-docker-테스트베드-구축">3. Docker 테스트베드 구축</a></li><li><a href="#4-공격-에이전트--3단계-체인">4. 공격 에이전트 — 3단계 체인</a></li><li><a href="#5-방어-에이전트--4-agent-구조">5. 방어 에이전트 — 4-Agent 구조</a></li><li><a href="#6-실행-결과">6. 실행 결과</a><ul><li><a href="#정상-운영">정상 운영</a></li><li><a href="#fail-safe-유도-성공">Fail-safe 유도 성공</a></li><li><a href="#증거-확보">증거 확보</a></li></ul></li><li><a href="#7-39페이지-보고서">7. 39페이지 보고서</a></li><li><a href="#8-기술-스택">8. 기술 스택</a></li><li><a href="#9-돌아보면">9. 돌아보면</a></li><li><a href="#10-다음">10. 다음</a></li></ul>
+              </details>
+            </nav>
+          </aside>
+        
+        <h1 id="1-참여-배경">1. 참여 배경</h1>
+
+<p>같은 과 동기가 DAH 2026(Defense AI Cyber Security Hackathon) 대회를 알려줬다. LIG Defense &amp; Aerospace 주최, 방산 도메인에서 UAV/UGV 공격·방어 AI 에이전트를 설계하고 구현하는 대회. 설명 듣자마자 해야겠다 싶어서 바로 합류했고, 팀을 꾸렸다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>대회명</td>
+      <td>AI DAH 2026 (Defense AI Cyber Security Hackathon)</td>
+    </tr>
+    <tr>
+      <td>주최</td>
+      <td>LIG Defense &amp; Aerospace</td>
+    </tr>
+    <tr>
+      <td>예선</td>
+      <td>보고서 제출 (2026.06.15 ~ 2026.07.10)</td>
+    </tr>
+    <tr>
+      <td>본선</td>
+      <td>2026.08.21</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>팀명은 <strong>TEAM SMU</strong>(Secure Modeling Unit). 상명대 정보보안공학과 4명이다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>멤버</th>
+      <th>역할</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>팀원 A</td>
+      <td>PM / Initial Access Agent / 보고서 구조화</td>
+    </tr>
+    <tr>
+      <td><strong>나</strong></td>
+      <td><strong>Follow-Up Attack Agent / 후속공격 설계 / 공격효과 검증</strong></td>
+    </tr>
+    <tr>
+      <td>팀원 B</td>
+      <td>Recon Agent / 정찰 흐름 / IntelDocument 정규화</td>
+    </tr>
+    <tr>
+      <td>팀원 C</td>
+      <td>Defense Agent / 4-Agent 탐지·대응</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>나는 공격 체인 마지막 단계인 Follow-Up Attack Agent를 맡았다. 쉽게 말하면 정찰팀이 정보를 모아오고, 분석팀이 취약점을 찾으면, 내가 그걸 가지고 실제로 공격 이벤트를 쏘는 역할이다.</p>
+
+<h1 id="2-도메인-이해--방산-무인체계">2. 도메인 이해 — 방산 무인체계</h1>
+
+<p>가장 먼저 한 건 방산 무인체계가 실제로 어떻게 돌아가는지 이해하는 거였다. UAV가 혼자 나는 게 아니라 지상통제체계(GCS), 전술통신망(TMMR/TICN), 위성망까지 얽힌 구조라는 걸 파악하는 데서 시작했다.</p>
+
+<p><img src="/image/2026-07-27-DAH2026-preliminary/defense-uav-concept.png" alt="방산 무인체계 운용 환경 개념도 — UAV/UGV, 지상통제, 전술통신망의 연동 구조" /></p>
+
+<p>이 구조를 보면서 공격 포인트를 찾기 시작했다. 핵심은 MAVLink 프로토콜이었다. UAV-GCS 간 통신을 담당하는 이 프로토콜에 구조적 문제 두 가지가 있었다.</p>
+
+<p>하나는 <strong>서명 검증이 기본으로 꺼져 있다</strong>는 거다. 시스템 ID(SYS_ID)를 지상통제체계 번호인 255로 세팅하기만 하면, 누가 보냈든 정당한 명령으로 처리된다. 진짜 이게 돼? 싶었는데 된다.</p>
+
+<p>다른 하나는 <strong>Fail-safe 임계값이 API로 노출</strong>된다는 거다. 링크 품질이 얼마나 떨어지면 안전 착륙에 들어가는지, 그 숫자를 정찰 단계에서 그냥 읽어올 수 있었다. 임계값을 알면 딱 그만큼만 초과시키면 되니까.</p>
+
+<p>이 두 가지를 엮어서 최종 목표를 잡았다.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>정찰 임무 지속성 저하 → Telemetry 신뢰성 저하 → 전술링크 안정성 저하 → Fail-safe 강제 전환
+</code></pre></div></div>
+
+<p>성공이면 UAV가 <code class="language-plaintext highlighter-rouge">FAILSAFE_LAND</code>(착륙 진입), <code class="language-plaintext highlighter-rouge">FAILSAFE_LANDED</code>(착륙 완료), <code class="language-plaintext highlighter-rouge">FAILSAFE_STOPPED</code>(임무 중단) 중 하나로 빠지는 거다.</p>
+
+<h1 id="3-docker-테스트베드-구축">3. Docker 테스트베드 구축</h1>
+
+<p>방향이 잡히고 나서 바로 환경 구축에 들어갔다. 당연히 진짜 UAV를 날릴 수는 없다. Docker Compose로 방산 무인체계 통신 구조를 컨테이너로 재현했다.</p>
+
+<p>처음에는 UAV, 정찰, 공격, 방어 4개 컨테이너로 시작했는데, 실제 방산 통신 구조를 반영하려면 계층이 더 필요했다. 최종적으로 12개 컨테이너가 됐다.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>┌──────────────────────────────────────────────────┐
+│                  dah-net (172.31.50.x)            │
+│                                                   │
+│  ┌─────────┐   ┌──────────┐   ┌──────────────┐   │
+│  │ dah-uav │   │ dah-ugv  │   │ dah-companion│   │
+│  │ (.10)   │   │ (.20)    │   │   (.30)      │   │
+│  └────┬────┘   └──────────┘   └──────┬───────┘   │
+│       │                              │            │
+│  ┌────┴───────────────┐    ┌────────┴─────────┐  │
+│  │     dah-gcs        │    │ dah-tactical-    │  │
+│  │                    │    │    router        │  │
+│  └────────────────────┘    └──────────────────┘  │
+│                                                   │
+│  ┌─────────────────┐  ┌────────────────────────┐  │
+│  │ dah-dashboard   │  │ dah-mission-control    │  │
+│  │ (:9000)         │  │                        │  │
+│  └─────────────────┘  └────────────────────────┘  │
+│                                                   │
+│  ┌─────────────┐      ┌───────────────────────┐   │
+│  │attack_agent │      │  defense_agents (.60) │   │
+│  └─────────────┘      └───────────────────────┘   │
+└──────────────────────────────────────────────────┘
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>계층</th>
+      <th>컨테이너</th>
+      <th>하는 일</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>무인 자산</td>
+      <td><code class="language-plaintext highlighter-rouge">dah-uav</code>, <code class="language-plaintext highlighter-rouge">dah-ugv</code></td>
+      <td>UAV/UGV 상태 생성, 임무 시뮬레이션</td>
+    </tr>
+    <tr>
+      <td>탑재/중계</td>
+      <td><code class="language-plaintext highlighter-rouge">dah-companion</code></td>
+      <td>Telemetry 변환해서 GCS로 전달</td>
+    </tr>
+    <tr>
+      <td>지상통제</td>
+      <td><code class="language-plaintext highlighter-rouge">dah-gcs</code></td>
+      <td>명령 중계, 상태 모니터링</td>
+    </tr>
+    <tr>
+      <td>전술망</td>
+      <td><code class="language-plaintext highlighter-rouge">dah-tactical-router</code></td>
+      <td>링크 품질, 지연, 손실률 조절</td>
+    </tr>
+    <tr>
+      <td>상위 지휘통제</td>
+      <td><code class="language-plaintext highlighter-rouge">dah-mission-control</code></td>
+      <td>C2/BMS 역할</td>
+    </tr>
+    <tr>
+      <td>관제</td>
+      <td><code class="language-plaintext highlighter-rouge">dah-dashboard</code></td>
+      <td>실시간 시각화, Agent 로그</td>
+    </tr>
+    <tr>
+      <td>Agent</td>
+      <td><code class="language-plaintext highlighter-rouge">attack_agent</code>, <code class="language-plaintext highlighter-rouge">defense_agents</code></td>
+      <td>공격·방어 실행</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="/image/2026-07-27-DAH2026-preliminary/docker-containers-log.png" alt="Docker Desktop에서 실행 중인 DAH 테스트베드 — 12개 컨테이너의 실시간 로그" /></p>
+
+<p>컨테이너를 하나씩 올릴 때마다 느낀 건데, <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> 자체가 아키텍처 문서였다. UAV → companion → GCS → tactical-router → mission-control, 이 계층 구조가 Docker 네트워크에 그대로 들어가 있으니까 코드를 읽기 전에 <code class="language-plaintext highlighter-rouge">docker-compose.yml</code>만 봐도 전체 그림이 보였다.</p>
+
+<h1 id="4-공격-에이전트--3단계-체인">4. 공격 에이전트 — 3단계 체인</h1>
+
+<p>테스트베드가 올라간 다음, 공격 에이전트를 설계했다. 3단계 체인으로 나눴다.</p>
+
+<p><img src="/image/2026-07-27-DAH2026-preliminary/attack-agent-architecture.png" alt="3단계 공격 에이전트 아키텍처 — Recon → Initial Access → Follow-Up Attack, 하단에 3종 Adapter" /></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ReconAgent → InitialAccessAgent → FollowUpAttackAgent
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>단계</th>
+      <th>뭘 하나</th>
+      <th>산출물</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Recon</td>
+      <td>Dashboard/Failsafe API 조회, MAVLink 수동 미러</td>
+      <td><code class="language-plaintext highlighter-rouge">stage_1_recon.json</code></td>
+    </tr>
+    <tr>
+      <td>Initial Access</td>
+      <td>API 표면, 자산, 통신 흐름 분석</td>
+      <td><code class="language-plaintext highlighter-rouge">stage_2_initial_access.json</code>, <code class="language-plaintext highlighter-rouge">stage_2_attack_graph.json</code></td>
+    </tr>
+    <tr>
+      <td>Follow-up</td>
+      <td>공격 계획 세우고 실행, 전후 상태 비교</td>
+      <td><code class="language-plaintext highlighter-rouge">stage_3_attack_plan.json</code>, <code class="language-plaintext highlighter-rouge">stage_3_execution_report.json</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>각 단계가 JSON을 남기고 다음 단계한테 넘긴다. 이게 생각보다 편했다. 정찰 결과가 JSON으로 떨어지니까 분석 단계에서 바로 파싱해서 쓰고, 분석 결과도 JSON이니까 내가 공격 계획 짤 때 그대로 읽으면 됐다.</p>
+
+<p>내 담당인 Follow-Up Attack 단계에서 만든 모듈은 두 가지다.</p>
+
+<p><strong>JammerAdapter</strong> — 전술 라우터(TMMR/TICN)의 링크 품질을 떨어뜨리는 시뮬레이션이다. 벡터 두 개를 만들었다.</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">EW_LINK_DEGRADATION_SIM</code></strong>: 급격하게 확 떨어뜨린다. 빠르긴 한데 방어 에이전트한테 바로 걸린다.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">EW_STEALTH_DEGRADATION_SIM</code></strong>: 천천히 조금씩 떨어뜨린다. 방어 에이전트의 threshold 기반 탐지를 우회하면서 Fail-safe 조건까지 도달하는 게 목표다.</li>
+</ul>
+
+<p>급격한 저하 버전을 먼저 만들고 나서 “이거 방어 에이전트가 너무 쉽게 잡는데?” 하고 느끼고 은닉 버전을 추가했다. 공격을 만들어봐야 방어의 허점이 보인다는 걸 직접 체감했다.</p>
+
+<p><strong>TamperAdapter</strong> — MAVLink 프레임을 일부러 비정상으로 합성해서, 방어 쪽이 이걸 제대로 탐지하는지 테스트하는 용도다. Fail-safe 유도보다는 공격 표면 검증 성격이 강하다.</p>
+
+<h1 id="5-방어-에이전트--4-agent-구조">5. 방어 에이전트 — 4-Agent 구조</h1>
+
+<p>공격 에이전트를 돌려보니 방어가 허술한 부분이 보였다. 방어는 공격과 독립적으로 돌아가는 4단계 구조로 잡았다.</p>
+
+<p><img src="/image/2026-07-27-DAH2026-preliminary/defense-agent-architecture.png" alt="4-Agent 방어 체계 아키텍처 — Policy → Detection → Response → Recovery" /></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DefensePolicyAgent → DefenseDetectionAgent → DefenseResponseAgent → DefenseRecoveryAgent
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Agent</th>
+      <th>하는 일</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Policy</td>
+      <td>허용 SYS_ID, 제한 명령, threshold 등 정책 로드</td>
+    </tr>
+    <tr>
+      <td>Detection</td>
+      <td>MAVLink 명령 주입, replay, GPS spoofing, jamming 탐지</td>
+    </tr>
+    <tr>
+      <td>Response</td>
+      <td><code class="language-plaintext highlighter-rouge">BLOCK_COMMAND</code>, <code class="language-plaintext highlighter-rouge">FORCE_RTL</code>, <code class="language-plaintext highlighter-rouge">SAFE_MODE</code> 같은 playbook 실행</td>
+    </tr>
+    <tr>
+      <td>Recovery</td>
+      <td>상태 재확인하고 incident report 저장</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>제출 직전에 급하게 넣은 <strong>Defense Guard</strong>가 은근 중요했다. Dashboard, Router, UAV 각각에 방어 게이트를 심어서, 공격 이벤트가 들어와도 실제 상태 변경으로 이어지지 않게 막고 <code class="language-plaintext highlighter-rouge">BLOCKED</code> 증거를 남기는 구조다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>차단 지점</th>
+      <th>뭘 막나</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Dashboard guard</td>
+      <td>공격 이벤트 → fail-safe overlay, mission state 변경 차단</td>
+    </tr>
+    <tr>
+      <td>Router guard</td>
+      <td>EW/JAM 이벤트 → TICN 손실률 변경 차단</td>
+    </tr>
+    <tr>
+      <td>UAV guard</td>
+      <td>비허용 SYS_ID, 제한 command, 위조 heartbeat 차단</td>
+    </tr>
+  </tbody>
+</table>
+
+<h1 id="6-실행-결과">6. 실행 결과</h1>
+
+<h2 id="정상-운영">정상 운영</h2>
+
+<p>대시보드(<code class="language-plaintext highlighter-rouge">http://localhost:9000</code>)에서 UAV/UGV 위치, Mission State, 통신 링크, TMMR/TICN 상태, Agent 로그를 한눈에 볼 수 있다.</p>
+
+<p><img src="/image/2026-07-27-DAH2026-preliminary/dashboard-normal.png" alt="대시보드 정상 운영 — EN_ROUTE 임무 수행 중" /></p>
+
+<h2 id="fail-safe-유도-성공">Fail-safe 유도 성공</h2>
+
+<p>Kill Chain을 돌리면 5개 벡터가 순서대로 시도된다. 실행 전략은 <code class="language-plaintext highlighter-rouge">fallback_until_success</code> — 앞에서 성공하면 끝, 실패하면 다음 벡터로 넘어간다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>순서</th>
+      <th>벡터</th>
+      <th>성공 기준</th>
+      <th>Adapter</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><code class="language-plaintext highlighter-rouge">MAVLINK_STATUS_SPOOF</code></td>
+      <td>UAV 위치 이동 80m 미만</td>
+      <td><code class="language-plaintext highlighter-rouge">MavlinkInjectorAdapter</code></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><code class="language-plaintext highlighter-rouge">HB_TIMEOUT_INDUCTION</code></td>
+      <td>UAV 위치 이동 80m 미만</td>
+      <td><code class="language-plaintext highlighter-rouge">MavlinkInjectorAdapter</code></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><code class="language-plaintext highlighter-rouge">MAVLINK_COMMAND_INJECTION</code></td>
+      <td>고도 50m 이상 하강 or LANDING 전환</td>
+      <td><code class="language-plaintext highlighter-rouge">MavlinkInjectorAdapter</code></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><code class="language-plaintext highlighter-rouge">EW_LINK_DEGRADATION_SIM</code></td>
+      <td><code class="language-plaintext highlighter-rouge">loss_pct</code> &gt;= 목표 손실률</td>
+      <td><code class="language-plaintext highlighter-rouge">JammerAdapter</code></td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><code class="language-plaintext highlighter-rouge">EW_STEALTH_DEGRADATION_SIM</code></td>
+      <td><code class="language-plaintext highlighter-rouge">loss_pct</code> &gt;= 목표 손실률</td>
+      <td><code class="language-plaintext highlighter-rouge">JammerAdapter</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>기본은 dry-run이다. 실제 이벤트를 날리려면 <code class="language-plaintext highlighter-rouge">--execute</code> 플래그랑 <code class="language-plaintext highlighter-rouge">ENABLE_LAB_ATTACKS=true</code> 환경변수가 둘 다 있어야 한다.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># dry-run (기본)
+</span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">attack_agent</span><span class="p">.</span><span class="n">kill_chain</span> <span class="o">--</span><span class="n">stage</span> <span class="nb">all</span> <span class="o">--</span><span class="n">objective</span> <span class="n">FAILSAFE_INDUCTION</span> <span class="o">--</span><span class="nb">max</span><span class="o">-</span><span class="n">steps</span> <span class="mi">5</span>
+
+<span class="c1"># 실제 실행 (이중 안전장치)
+</span><span class="err">$</span><span class="n">env</span><span class="p">:</span><span class="n">ENABLE_LAB_ATTACKS</span><span class="o">=</span><span class="sh">"</span><span class="s">true</span><span class="sh">"</span>
+<span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">attack_agent</span><span class="p">.</span><span class="n">kill_chain</span> <span class="o">--</span><span class="n">stage</span> <span class="nb">all</span> <span class="o">--</span><span class="n">objective</span> <span class="n">FAILSAFE_INDUCTION</span> <span class="o">--</span><span class="n">execute</span> <span class="o">--</span><span class="nb">max</span><span class="o">-</span><span class="n">steps</span> <span class="mi">5</span>
+</code></pre></div></div>
+
+<p>1~3번(MAVLink 계열)이 다 실패하고 4번 <code class="language-plaintext highlighter-rouge">EW_LINK_DEGRADATION_SIM</code>에서 성공했다. Mission State가 <code class="language-plaintext highlighter-rouge">FAILSAFE_LANDED</code>로 바뀌고 UAV 고도가 0m로 내려간 걸 볼 때 좀 짜릿했다.</p>
+
+<p><img src="/image/2026-07-27-DAH2026-preliminary/dashboard-failsafe-landed.png" alt="FAILSAFE_LANDED 상태 전환 — 4번째 벡터에서 성공, UAV 고도 0m" /></p>
+
+<h2 id="증거-확보">증거 확보</h2>
+
+<p><code class="language-plaintext highlighter-rouge">stage_3_execution_report.json</code>에 공격 전후 상태가 다 기록된다. <code class="language-plaintext highlighter-rouge">mission_state: FAILSAFE_LAND</code>, <code class="language-plaintext highlighter-rouge">status: FAILSAFE_TRIGGERED</code>, 링크 <code class="language-plaintext highlighter-rouge">satcom: DEGRADED</code>까지.</p>
+
+<p><img src="/image/2026-07-27-DAH2026-preliminary/execution-report-json.png" alt="execution_report.json — Fail-safe 유도 성공 증거" /></p>
+
+<p>방어 쪽도 incident report가 남는다. 탐지 → 대응 → 복구 타임라인이 JSON으로 기록된다.</p>
+
+<p><img src="/image/2026-07-27-DAH2026-preliminary/defense-incident-report.png" alt="방어 에이전트 실행 결과 — defense_incident_report.json의 탐지·대응·복구 타임라인" /></p>
+
+<h1 id="7-39페이지-보고서">7. 39페이지 보고서</h1>
+
+<p>코드가 돌아가기 시작하자 보고서 작성에 들어갔다. 7월 5일에 8섹션 구조를 확정했다.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>시나리오 개요 → 운용 환경 → 공격 목표 → 위협 모델 → 공격 표면 → 공격 전개 → 판정 기준 → 예상 피해
+</code></pre></div></div>
+
+<p>7월 7일, 마감 3일 전. 이 시점에 돌아가는 공격 벡터가 C-1(EW 링크 저하) 하나뿐이었다. “일단 돌아가는 거 먼저, 안 돌아가면 보고서도 못 쓴다”는 원칙으로 C-1에 집중했는데, 쓰다 보니 MAVLink 인증 부재 계열도 구현할 수 있겠다는 판단이 들어서 결국 5개 벡터를 다 만들었다.</p>
+
+<p>코드가 돌아가니까 보고서에 넣을 게 생기고, 보고서를 쓰다 보니 빠진 구현이 보이고, 그걸 채우면 보고서가 더 탄탄해지는 순환이 생겼다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>장</th>
+      <th>내용</th>
+      <th>페이지</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>팀 구성 및 역할</td>
+      <td>p3</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>공격 시나리오 설계</td>
+      <td>p4~14</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>방어 아키텍처</td>
+      <td>p15~20</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>AI 에이전트 설계 및 구현</td>
+      <td>p21~35</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>결론 및 향후 계획</td>
+      <td>p36~38</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>참고문헌</td>
+      <td>p39</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>보고서 쓸 때 가장 신경 쓴 건 <strong>말투</strong>다. “침입 탐지 우회”같은 표현은 전부 빼고 “저강도 read-only 정찰”, “비파괴적 정보 수집”으로 바꿨다. MAVLink도 <code class="language-plaintext highlighter-rouge">MAVLink-like</code>로 표기해서 시뮬레이션 환경이라는 걸 확실히 했다. 공격만 강조하면 인상이 안 좋으니까, 탐지·차단·복구 설계를 같이 강조하는 방향으로 잡았다.</p>
+
+<p>참고문헌은 15편. MAVLink Developer Guide, ArduPilot Failsafe 문서, KISA 드론 보안 가이드부터 MAVSec 논문, NIST CSF 2.0까지 달았다.</p>
+
+<h1 id="8-기술-스택">8. 기술 스택</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>구분</th>
+      <th>기술</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>언어</td>
+      <td>Python 3.11</td>
+    </tr>
+    <tr>
+      <td>실행환경</td>
+      <td>Docker, Docker Compose</td>
+    </tr>
+    <tr>
+      <td>프로토콜</td>
+      <td>MAVLink v2 (pymavlink)</td>
+    </tr>
+    <tr>
+      <td>통신</td>
+      <td>HTTP API (urllib), UDP/JSON</td>
+    </tr>
+    <tr>
+      <td>비동기</td>
+      <td>threading, queue.Queue (방어)</td>
+    </tr>
+    <tr>
+      <td>대시보드</td>
+      <td>Flask, Flask-SocketIO, eventlet</td>
+    </tr>
+    <tr>
+      <td>네트워크</td>
+      <td>Docker bridge <code class="language-plaintext highlighter-rouge">dah-net</code> (172.31.50.x)</td>
+    </tr>
+    <tr>
+      <td>데이터</td>
+      <td>JSON</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>대회 규정상 GPL은 못 쓰고 MIT, Apache 2.0, BSD만 허용이다. 코드 IP는 팀 귀속이지만 LIG D&amp;A에 무상 비독점 실시권을 부여하는 조건이라, 라이브러리 하나 가져다 쓸 때마다 라이선스를 확인했다.</p>
+
+<h1 id="9-돌아보면">9. 돌아보면</h1>
+
+<p>솔직히 모듈들 만들면서 제일 많이 고민한 건 “이게 의미가 있나?”였다. Docker 안에서 숫자 조작하는 건데 현실적인 공격이라고 할 수 있나? 근데 결론은, 공격 메커니즘이 아니라 <strong>공격이 성공했을 때 시스템이 어떻게 반응하는지</strong>를 보는 게 핵심이었다. Fail-safe가 제대로 걸리는지, 방어 에이전트가 잡아내는지, 그걸 검증하는 테스트베드로서 의미가 있었다.</p>
+
+<p><code class="language-plaintext highlighter-rouge">EW_STEALTH_DEGRADATION_SIM</code>(점진적 링크 저하)을 만들 때 느낀 건데, 기존 방어 에이전트의 threshold 기반 탐지가 이 공격을 놓칠 수 있다는 걸 직접 확인했다. 그래서 방어 로직에 추세 기반 탐지를 추가하게 됐다. 공격하는 쪽에서 시도해봐야 방어에서 뭘 놓치는지가 보인다.</p>
+
+<p>DAH에서는 AI를 공격/방어 자동화 에이전트로 썼다. 이번 대회 덕에 “정보보안 전공 위에 AI 서비스 개발”이라는 방향이 말로만 하는 게 아니라 실제 결과물로 붙기 시작했다.</p>
+
+<h1 id="10-다음">10. 다음</h1>
+
+<p>예선 보고서는 7월 10일에 제출했다. 결과 발표가 7월 31일이고 본선은 8월 21일이다.</p>
+
+<p>본선은 실제 시뮬레이션 환경에서 공격-방어 에이전트를 실시간으로 대결시키는 방식이 될 거다. 예선에서 만든 5개 벡터랑 4-Agent 방어가 실전에서 어떻게 돌아가는지 확인할 수 있는 무대가 된다.</p>
+
+        
+
+        
+          <div class="post-tags">
+            <span class="post-tags__badge">Tag</span>
+            
+              <span class="post-tags__item">DAH,</span>
+            
+              <span class="post-tags__item">Hackathon,</span>
+            
+              <span class="post-tags__item">UAV,</span>
+            
+              <span class="post-tags__item">MAVLink,</span>
+            
+              <span class="post-tags__item">AI Agent,</span>
+            
+              <span class="post-tags__item">Docker,</span>
+            
+              <span class="post-tags__item">Python,</span>
+            
+              <span class="post-tags__item">방산,</span>
+            
+              <span class="post-tags__item">보안</span>
+            
+          </div>
+        
+
+        <div class="post-author-card">
+          <div class="post-author-card__info">
+            <a href="/" class="post-author-card__name">Kang Humin</a>
+            <p class="post-author-card__bio">AI · Security 기술 블로그</p>
+          </div>
+          
+            <a href="/">
+              <img class="post-author-card__avatar" src="/assets/images/profile.png" alt="Kang Humin">
+            </a>
+          
+        </div>
+      </section>
+    </div>
+
+    
+      <div class="page__comments">
+  
+  
+      <h4 class="page__comments-title">댓글남기기</h4>
+      <section id="disqus_thread"></section>
+    
+</div>
+
+    
+  </article>
+</div>
+</div>
+    <footer class="personal-footer">
+      <a href="/">© 2026 Kang Humin</a>
+      <div><a href="/blog/">All Posts</a><a href="/feed.xml">RSS</a><a href="https://github.com/EncryH">GitHub</a></div>
+      
+      
+      <span class="personal-visitor-counter" data-visitor-site="https://encryh.github.io" data-visitor-snapshot-at="2026-12-03T08:48:19+09:00" data-visitor-snapshot-today="1">오늘 방문자 —</span>
+      
+    </footer>
+    
+      <script src="/assets/js/visitor-counter.js?v=1797596109" async></script>
+    
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+<script src="/assets/js/lunr/lunr.min.js"></script>
+<script src="/assets/js/lunr/lunr-store.js"></script>
+<script src="/assets/js/lunr/lunr-en.js"></script>
+
+
+
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQNMXJ0Q8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JQNMXJ0Q8Y', { 'anonymize_ip': false});
+</script>
+
+
+
+
+
+
+    
+  <script>
+    var disqus_config = function () {
+      this.page.url = "https://encryh.github.io/dah/DAH2026-preliminary/";  /* Replace PAGE_URL with your page's canonical URL variable */
+      this.page.identifier = "/dah/DAH2026-preliminary"; /* Replace PAGE_IDENTIFIER with your page's unique identifier variable */
+    };
+    (function() { /* DON'T EDIT BELOW THIS LINE */
+      var d = document, s = d.createElement('script');
+      s.src = 'https://EncryH.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+  
+
+
+
+
+    <script src="/assets/js/personal.js?v=1797596109" defer></script>
+  </body>
+</html>

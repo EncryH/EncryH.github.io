@@ -1,0 +1,553 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="ko-KR" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>[인공지능 기반 상명 AI Training] RAG·Text2SQL 기반 IoT 디바이스 보안 점검 도우미 | EncryH.blog</title>
+<meta name="description" content="1. 프로젝트 배경">
+
+
+  <meta name="author" content="Kang Humin">
+  
+  <meta property="article:author" content="Kang Humin">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="EncryH.blog">
+<meta property="og:title" content="[인공지능 기반 상명 AI Training] RAG·Text2SQL 기반 IoT 디바이스 보안 점검 도우미">
+<meta property="og:url" content="https://encryh.github.io/ai/iot-security-helper-agent/">
+
+
+  <meta property="og:description" content="1. 프로젝트 배경">
+
+
+
+  <meta property="og:image" content="https://encryh.github.io/image/2026-08-27-iot-security-helper/home-screen.png">
+
+
+
+
+
+  <meta property="article:published_time" content="2026-08-27T22:20:00+09:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://encryh.github.io/ai/iot-security-helper-agent/">
+
+
+
+
+
+
+
+
+
+
+
+  <meta name="naver-site-verification" content="3c15c6d78f6cd1cbe01cad2c8d186ed9c12876b5">
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="EncryH.blog Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png?v=1">
+
+<!-- Pretendard font -->
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<!-- end custom head snippets -->
+
+    <link rel="stylesheet" href="/assets/css/personal.css?v=1797596109">
+    
+  </head>
+  <body class="personal-site layout--single">
+    <a class="personal-skip" href="#main">본문 바로가기</a>
+    <header class="personal-header">
+      <a class="personal-logo" href="/" aria-label="KangHumin 홈">KangHumin<span>.</span></a>
+      <nav class="personal-nav" aria-label="주 메뉴">
+        <a href="/about/">About</a>
+        <a href="/projects/">Projects</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/research/">Research</a>
+      </nav>
+      <nav class="personal-socials" aria-label="소셜 프로필">
+        
+        
+          
+          
+          <a class="personal-social" href="https://github.com/EncryH" aria-label="GitHub 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.09c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+              
+          </a>
+          
+        
+          
+          
+          <a class="personal-social" href="https://www.linkedin.com/in/%ED%9B%84%EB%AF%BC-%EA%B0%95-b278b03b5/" aria-label="LinkedIn 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg>
+              
+          </a>
+          
+        
+          
+          
+          <a class="personal-social" href="https://instagram.com/h07zzm" aria-label="Instagram 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs><linearGradient id="header-instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFDC80"/><stop offset="25%" stop-color="#FCAF45"/><stop offset="50%" stop-color="#E1306C"/><stop offset="75%" stop-color="#C13584"/><stop offset="100%" stop-color="#5851DB"/></linearGradient></defs>
+                <rect width="24" height="24" rx="5.5" fill="url(#header-instagram-gradient)"/>
+                <rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="3.4" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="16.5" cy="7.5" r="1.1" fill="#fff"/>
+              </svg>
+            
+          </a>
+          
+        
+      </nav>
+    </header>
+    <div class="initial-content">
+
+
+
+
+  
+    
+
+
+
+<nav class="breadcrumbs">
+  <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+    
+    
+    
+      
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
+
+          <meta itemprop="position" content="1" />
+        </li>
+        <span class="sep">/</span>
+      
+      
+        
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          
+            
+            <a href="/blog/?category=AI" itemprop="item"><span itemprop="name">AI</span></a>
+          
+          <meta itemprop="position" content="2" />
+        </li>
+        <span class="sep">/</span>
+      
+    
+      
+      
+        <li class="current">[인공지능 기반 상명 AI Training] RAG·Text2SQL 기반 IoT 디바이스 보안 점검 도우미</li>
+      
+    
+  </ol>
+</nav>
+
+  
+
+
+<div id="main" role="main">
+  
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="[인공지능 기반 상명 AI Training] RAG·Text2SQL 기반 IoT 디바이스 보안 점검 도우미">
+    <meta itemprop="description" content="1. 프로젝트 배경">
+    <meta itemprop="datePublished" content="2026-08-27T22:20:00+09:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header class="page__header-tistory">
+          
+            <span class="page__category-label">AI</span>
+          
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://encryh.github.io/ai/iot-security-helper-agent/" itemprop="url">[인공지능 기반 상명 AI Training] RAG·Text2SQL 기반 IoT 디바이스 보안 점검 도우미
+</a>
+          </h1>
+          <div class="page__header-meta">
+            <span class="page__header-author">Kang Humin</span>
+            
+              <span class="page__header-sep">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+              <span class="page__header-date">2026. 8. 27. 22:20</span>
+            
+          </div>
+          <hr class="page__header-divider">
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc">
+              <details class="toc__toggle" open>
+                <summary class="nav__title"><i class="fas fa-file-alt"></i> 목차</summary>
+                <ul class="toc__menu"><li><a href="#1-프로젝트-배경">1. 프로젝트 배경</a></li><li><a href="#2-교육과정-및-학습-내용">2. 교육과정 및 학습 내용</a></li><li><a href="#3-프로젝트-주제-선정">3. 프로젝트 주제 선정</a></li><li><a href="#4-프로젝트-설계-및-구현">4. 프로젝트 설계 및 구현</a></li><li><a href="#5-langgraph-구조">5. LangGraph 구조</a></li><li><a href="#6-일반-사용자용-ui-설계">6. 일반 사용자용 UI 설계</a></li><li><a href="#7-만들면서-부딪힌-부분">7. 만들면서 부딪힌 부분</a></li><li><a href="#8-구현-결과">8. 구현 결과</a></li><li><a href="#9-회고">9. 회고</a></li></ul>
+              </details>
+            </nav>
+          </aside>
+        
+        <h1 id="1-프로젝트-배경">1. 프로젝트 배경</h1>
+
+<p>최근 다양한 분야에서 AI 기술이 빠르게 적용되며 발전되고 있다. 하나의 기술에 대해 알게 되면 다음날 또 새로운 기술이 등장할 정도로 변화가 빠른 요즘, 나는 이러한 AI 기술을 단순히 사용하는 것에 그치지 않고 직접 이해하고 활용할 수 있는 역량을 갖추고 싶다는 생각을 하게 되었다.</p>
+
+<p>정보보안을 공부하면서 자연스럽게 AI 기술을 접할 기회가 많아졌고, 그 과정에서 LLM, AI Agent와 같은 생성형 AI 기술에 관심도 점점 커지게 되었다. 그러던 중 “인공지능 기반 상명 AI Training”에 참여하게 되었다.</p>
+
+<h1 id="2-교육과정-및-학습-내용">2. 교육과정 및 학습 내용</h1>
+
+<p>이번 “인공지능 기반 상명 AI Training”은 생성형 AI의 기본 개념을 학습한 뒤, RAG와 Text2SQL을 활용해 외부 데이터를 연결하고 이를 하나의 AI 서비스로 구현하는 방식으로 진행되었다.</p>
+
+<p>교육 초반에는 LLM의 기본 구조와 RAG(Retrieval-Augmented Generation) 개념을 학습하였다. 단순히 LLM 자체의 지식만을 활용하는 것이 아니라, 필요한 정보를 외부 데이터에서 검색하고 이를 답변 생성에 활용하는 과정을 실습하며 RAG의 전체적인 동작 구조를 이해할 수 있었다.</p>
+
+<p>이후에는 RAG를 조금 더 발전시켜 문서 데이터를 검색하는 방법과 함께, Text2SQL을 활용해 자연어 질문을 SQL로 변환하고 데이터베이스의 정보를 조회하는 방식을 학습하였다.</p>
+
+<p>이 과정에서 문서 기반의 비정형 데이터를 검색하는 RAG와, 데이터베이스의 정형 데이터를 조회하는 Text2SQL이 서로 다른 형태의 데이터를 활용한다는 점이 흥미로웠다.</p>
+
+<p>이후에는 두 방식을 하나의 흐름으로 결합하여 RAG + Text2SQL 기반 데이터 조회 시스템을 구현하였고, 지금까지 배운 내용을 실제 서비스 형태로 적용하기 위한 프로젝트를 진행하게 되었다.</p>
+
+<h1 id="3-프로젝트-주제-선정">3. 프로젝트 주제 선정</h1>
+
+<p>팀 프로젝트를 시작하면서 가장 고민한 것은 팀원의 전공을 어떻게 하나의 주제로 연결할 것인가였다. 우리 팀은 전자공학과 2명과 정보보안공학과를 전공하고 있는 나로 구성되어, 전자공학의 하드웨어와 정보보안의 보안 기술을 함께 활용할 수 있는 주제를 생각하게 되었다.</p>
+
+<p>여러 아이디어를 고민하던 중 두 분야의 접점으로 IoT 디바이스 보안으로 주제가 좁혀졌다. IoT 기기는 다양한 하드웨어가 네트워크에 연결되어 동작하기 때문에 디바이스 자체의 정보뿐만 아니라 보안 취약점과 위험 요소를 함께 점검하는 것이 중요하다고 생각했다.</p>
+
+<p>특히 일반 사용자 입장에서는 홈캠이 혼자 움직이거나 모르는 로그인이 발생해도 이것이 해킹인지 단순 오작동인지 판단하기 어렵다. 무엇부터 확인해야 할지 알기 어렵고, 보안 가이드와 점검 항목, 신고처 정보도 여러 곳에 흩어져 있다. 우리는 이 문제를 사용자의 질문 한 번으로 해결하는 것을 목표로 잡았다.</p>
+
+<p><img src="/image/2026-08-27-iot-security-helper/problem-definition.png" alt="IoT 보안 점검 도우미 문제 정의 - 사용자가 겪는 문제와 해결 방향" /></p>
+
+<p>이에 교육에서 학습한 RAG와 Text2SQL을 활용해 IoT 디바이스 정보를 조회하고, 관련 보안 자료를 바탕으로 보안 상태를 점검할 수 있는 “IoT 디바이스 보안 점검 도우미”를 프로젝트 주제로 선정하였다.</p>
+
+<h1 id="4-프로젝트-설계-및-구현">4. 프로젝트 설계 및 구현</h1>
+
+<p>주제 선정 후 IoT 디바이스 정보와 보안 관련 데이터를 하나의 AI 서비스에서 어떻게 활용할 것인지를 중심으로 시스템을 설계하였다.</p>
+
+<p>먼저 데이터의 형태에 따라 역할을 구분하였다. IoT 보안 관련 공식 가이드 PDF를 수집하여 RAG 검색을 위한 문서 데이터로 활용하였다. 주요 핵심 자료로는 “IoT 공통 보안 가이드”와 KISA의 “홈·가전 IoT 보안가이드”를 활용하였으며, 문서를 Chunk 단위로 분할하여 Vector DB에 저장하였다.</p>
+
+<p>또한 신고 기관, 사고 유형, 보안 점검 항목 등 정형화할 수 있는 IoT 보안 정보를 CSV 형태로 구성한 뒤 Supabase에 적재하고, 사용자의 자연어 질문을 SQL로 변환하는 Text2SQL을 통해 필요한 정보를 조회하도록 구성하였다.</p>
+
+<p>아래는 실제로 Supabase에 적재한 테이블이다. 신고 기관 테이블에는 KISA 118 상담센터, 보호나라, 경찰청 ECRM의 연락처와 역할을 넣었고, 홈·가전 IoT 보안 점검 항목 테이블에는 가이드의 18개 항목을 카테고리와 적용 대상별로 정리하였다.</p>
+
+<p><img src="/image/2026-08-27-iot-security-helper/supabase-agencies-table.png" alt="Supabase 신고 기관 테이블 - iot_security_agencies_parent" /></p>
+
+<p><img src="/image/2026-08-27-iot-security-helper/supabase-home-controls-table.png" alt="Supabase 홈·가전 IoT 보안 점검 항목 테이블 - 2_child_home_iot_controls" /></p>
+
+<p>Text2SQL 프롬프트에는 테이블 관계와 SQL 작성 규칙을 명시해, 생성되는 쿼리가 조회용으로만 동작하도록 제한하였다.</p>
+
+<p><img src="/image/2026-08-27-iot-security-helper/code-text2sql-prompt.png" alt="Text2SQL 프롬프트 - 테이블 관계와 SQL 작성 규칙" /></p>
+
+<p>이렇게 구성된 RAG와 Text2SQL의 처리 과정을 하나의 흐름으로 연결하기 위해 LangGraph를 활용하였다. 사용자의 질문을 먼저 분석하고 의도를 분류한 뒤, 질문 유형에 따라 RAG 검색, Text2SQL 기반 DB 조회 또는 두 기능을 함께 실행하도록 분기하였다. 이후 검색된 결과를 바탕으로 최종 답변을 생성하고 검증하는 워크플로우를 구성하였다.</p>
+
+<p>마지막으로 사용자가 서비스를 쉽게 사용할 수 있도록 Streamlit 기반의 UI를 구현하였다. 사용자가 일상적인 표현으로 IoT 보안 관련 질문을 입력하면 내부의 LangGraph 워크플로우가 필요한 데이터를 검색 및 조회하고, 최종적으로 보안 점검 방법과 대응 방안, 필요한 경우 신고 기관 정보까지 하나의 답변으로 제공하도록 구현하였다.</p>
+
+<h1 id="5-langgraph-구조">5. LangGraph 구조</h1>
+
+<p>앞서 구성한 서비스의 LangGraph 구조이다.</p>
+
+<p><img src="/image/2026-08-27-iot-security-helper/langgraph-workflow.png" alt="IoT 보안 점검 도우미 LangGraph 워크플로우" /></p>
+
+<p>핵심은 질문을 바로 답변 생성으로 보내지 않는 것이다. 먼저 질문을 정리하고, 의도를 분류한 뒤에 경로를 나눈다.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>질문 분석
+→ 의도 분류
+→ RAG 검색 / DB 조회 / RAG+DB 통합
+→ 답변 생성
+→ 답변 검증
+</code></pre></div></div>
+
+<p>의도는 네 가지로 나눴다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>의도</th>
+      <th>처리 방식</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>general</td>
+      <td>서비스 소개나 일반 대화</td>
+    </tr>
+    <tr>
+      <td>iot_consult</td>
+      <td>PDF 기반 보안 가이드 검색</td>
+    </tr>
+    <tr>
+      <td>database</td>
+      <td>신고 기관, 사고 유형, 보안 항목 DB 조회</td>
+    </tr>
+    <tr>
+      <td>hybrid</td>
+      <td>문서 검색과 DB 조회를 함께 실행</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>분기는 <code class="language-plaintext highlighter-rouge">route_by_intent</code> 함수에서 결정된다. <code class="language-plaintext highlighter-rouge">hybrid</code>일 때는 두 노드를 리스트로 반환해 PDF 검색과 DB 조회를 병렬로 실행한다.</p>
+
+<p><img src="/image/2026-08-27-iot-security-helper/code-route-by-intent.png" alt="route_by_intent - 의도별 분기와 hybrid 병렬 실행" /></p>
+
+<p>예를 들어 “웹캠이 해킹된 것 같은데 어떻게 점검하고 어디에 신고해?”는 <code class="language-plaintext highlighter-rouge">hybrid</code>로 보내야 한다.</p>
+
+<p>이 질문은 대처 방법도 필요하고 신고 기관도 필요하다. RAG만 쓰면 신고 정보가 애매해지고, DB만 쓰면 실제 대처 방법이 빈약해진다.</p>
+
+<p>실제로 <code class="language-plaintext highlighter-rouge">hybrid</code>로 분류된 질문의 답변이다. 앞부분의 조치 방법은 PDF 가이드에서, 아래의 신고·상담 기관과 전화번호는 DB에서 가져와 하나의 답변으로 합쳤다.</p>
+
+<p><img src="/image/2026-08-27-iot-security-helper/answer-hybrid-report.png" alt="hybrid 경로 답변 - 홈캠 영상 유출 조치와 신고 기관 안내" /></p>
+
+<p>이 부분을 구현하면서 느낀 건, LangGraph는 단순히 노드를 예쁘게 이어 붙이는 도구가 아니라는 점이다. “어떤 질문을 어떤 근거로 처리할지”를 코드로 고정하는 도구에 가깝다.</p>
+
+<h1 id="6-일반-사용자용-ui-설계">6. 일반 사용자용 UI 설계</h1>
+
+<p>처음 UI는 기능 확인용에 가까웠다. 개발자가 보기에는 문제가 없지만, 일반 사용자가 쓰기에는 너무 딱딱했다.</p>
+
+<p>그래서 첫 화면부터 다시 잡았다.</p>
+
+<p><img src="/image/2026-08-27-iot-security-helper/home-screen.png" alt="IoT 디바이스 보안 점검 도우미 홈화면" /></p>
+
+<p>처음 들어왔을 때 바로 질문 예시가 보이도록 했다. 사용자가 빈 입력창만 보면 뭘 물어봐야 할지 모를 수 있어서, 웹캠·공유기·스마트 도어락처럼 바로 떠올릴 수 있는 상황을 카드로 넣었다.</p>
+
+<p>답변 화면은 아래처럼 구성했다.</p>
+
+<p><img src="/image/2026-08-27-iot-security-helper/iot-security-helper-ui.png" alt="IoT 디바이스 보안 점검 도우미 화면" /></p>
+
+<p>왼쪽에는 바로 눌러볼 수 있는 해킹 사례를 넣었다.</p>
+
+<ul>
+  <li>Mirai 봇넷</li>
+  <li>스마트 CCTV 해킹</li>
+  <li>스마트 도어락 취약점</li>
+  <li>의료기기 해킹</li>
+  <li>차량 IoT 해킹</li>
+</ul>
+
+<p>메인 화면에서는 “웹캠·홈캠, 스마트 도어락, 공유기, 스마트TV”처럼 익숙한 기기 이름을 먼저 보여줬다.</p>
+
+<p>원래는 <code class="language-plaintext highlighter-rouge">JTAG</code>, <code class="language-plaintext highlighter-rouge">UART</code>, <code class="language-plaintext highlighter-rouge">MCU</code>, <code class="language-plaintext highlighter-rouge">펌웨어 무결성</code> 같은 말이 앞에 나왔다. 그런데 일반 사용자 입장에서는 그게 먼저 보이면 바로 어렵다.</p>
+
+<p>그래서 답변 흐름도 바꿨다.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>상황 판단
+→ 지금 바로 할 조치
+→ 보안 점검 체크리스트
+→ 추가 도움 / 신고
+→ 참고 자료
+</code></pre></div></div>
+
+<p>예를 들어 웹캠이 혼자 움직인다고 하면, 처음부터 “원격 접근 취약점” 같은 말을 길게 설명하지 않는다.</p>
+
+<p>먼저 전원을 끄거나 인터넷 연결을 잠시 끊으라고 안내한다. 그다음 관리자 비밀번호, 공유기 비밀번호, 연결된 기기 목록, 원격 접속 기능, 펌웨어 업데이트를 확인하게 한다.</p>
+
+<p><img src="/image/2026-08-27-iot-security-helper/answer-homecam-check.png" alt="홈캠 이상 동작 질문에 대한 답변 - 지금 바로 할 일, 보안 점검 순서" /></p>
+
+<p>기술적으로 맞는 답변이어도 사용자가 바로 따라 하지 못하면 의미가 약하다고 봤다.</p>
+
+<h1 id="7-만들면서-부딪힌-부분">7. 만들면서 부딪힌 부분</h1>
+
+<p>제일 헷갈렸던 건 라우팅이었다.</p>
+
+<p>처음에는 모든 질문이 일반 답변으로 빠지는 문제가 있었다. 질문 분류 모델이 <code class="language-plaintext highlighter-rouge">iot_consult</code>, <code class="language-plaintext highlighter-rouge">database</code>, <code class="language-plaintext highlighter-rouge">hybrid</code> 같은 값을 정확히 반환해야 하는데, 조금만 다른 문장이 나오면 기본값인 <code class="language-plaintext highlighter-rouge">general</code>로 떨어졌다.</p>
+
+<p>원인은 분류 결과를 검사하는 부분이었다. 모델 응답이 네 값 중 하나와 정확히 일치하지 않으면 전부 <code class="language-plaintext highlighter-rouge">general</code>로 처리된다.</p>
+
+<p><img src="/image/2026-08-27-iot-security-helper/code-classify-intent.png" alt="classify_intent - 분류 결과 검증과 general 기본값 처리" /></p>
+
+<p>이 문제를 보면서 “LLM이 알아서 잘 분류하겠지”라고 두면 안 된다는 걸 느꼈다. 분류 결과는 결국 다음 노드를 결정하는 제어 신호다. 제어 신호가 흔들리면 전체 에이전트가 틀어진다.</p>
+
+<p>또 하나는 Qdrant 필터링이었다. 문서에 카테고리 메타데이터를 넣어도, payload index가 없으면 필터 검색이 제대로 안 된다. 단순히 벡터를 넣는 것과 검색 조건까지 안정적으로 쓰는 건 다른 문제였다.</p>
+
+<p>Text2SQL 쪽에서는 SQLAlchemy 2.x 호환 문제도 있었다. 문자열 SQL을 그대로 넘기면 오류가 나서 <code class="language-plaintext highlighter-rouge">sqlalchemy.text()</code>로 감싸야 했다. 이런 건 발표 자료만 보면 작아 보이는데, 실제 구현할 때는 시간을 꽤 잡아먹는다.</p>
+
+<h1 id="8-구현-결과">8. 구현 결과</h1>
+
+<p>최종 구조는 다음과 같다.</p>
+
+<ul>
+  <li>사용자가 일상어로 IoT 보안 질문을 입력한다.</li>
+  <li>에이전트가 질문을 다시 정리한다.</li>
+  <li>질문 의도를 분류한다.</li>
+  <li>PDF 문서 검색, DB 조회, 또는 둘 다 실행한다.</li>
+  <li>결과를 합쳐서 일반 사용자 눈높이로 답변한다.</li>
+  <li>답변이 부족하면 다시 보완한다.</li>
+</ul>
+
+<p>신고 기관처럼 정확한 값이 필요한 질문은 <code class="language-plaintext highlighter-rouge">database</code> 경로로 처리된다. 아래는 금전 피해 시 신고처를 물었을 때, DB에 적재한 신고 기관 데이터를 바탕으로 경찰청 ECRM과 182, KISA 118을 안내한 결과다.</p>
+
+<p><img src="/image/2026-08-27-iot-security-helper/answer-database-report.png" alt="database 경로 답변 - 금전 피해 발생 시 신고 기관 안내" /></p>
+
+<p>이번 작업에서는 RAG, Text2SQL, LangGraph, Streamlit을 따로 쓰는 것보다 각 기능을 언제 써야 하는지 정하는 게 더 중요했다.</p>
+
+<h1 id="9-회고">9. 회고</h1>
+
+<p>이번 프로젝트에서 신경 쓴 부분은 IoT 보안을 일반 사용자 문제로 바꾸는 것이었다.</p>
+
+<p>보안 프로젝트를 만들다 보면 자꾸 기술 키워드를 앞세우게 된다. JTAG, secure boot, 암호화, 접근통제 같은 단어를 쓰면 뭔가 있어 보인다. 그런데 실제 사용자는 “우리 집 홈캠이 이상한데 지금 뭘 해야 하지?”가 먼저다.</p>
+
+<p>그래서 이번에는 기술을 뒤로 숨기고, 사용자의 상황을 앞에 뒀다.</p>
+
+<p>내부는 Qdrant, Supabase, LangGraph 노드가 엮여 있어서 생각보다 복잡하다. 하지만 화면에서는 그 복잡함이 최대한 드러나지 않게 했다.</p>
+
+<p>공부한 내용을 기능으로 만들고, 그 기능을 사용자가 이해할 수 있는 화면으로 정리한 프로젝트였다.</p>
+
+        
+
+        
+          <div class="post-tags">
+            <span class="post-tags__badge">Tag</span>
+            
+              <span class="post-tags__item">AI,</span>
+            
+              <span class="post-tags__item">IoT,</span>
+            
+              <span class="post-tags__item">Security,</span>
+            
+              <span class="post-tags__item">RAG,</span>
+            
+              <span class="post-tags__item">Text2SQL,</span>
+            
+              <span class="post-tags__item">LangGraph,</span>
+            
+              <span class="post-tags__item">Streamlit,</span>
+            
+              <span class="post-tags__item">Qdrant,</span>
+            
+              <span class="post-tags__item">Supabase</span>
+            
+          </div>
+        
+
+        <div class="post-author-card">
+          <div class="post-author-card__info">
+            <a href="/" class="post-author-card__name">Kang Humin</a>
+            <p class="post-author-card__bio">AI · Security 기술 블로그</p>
+          </div>
+          
+            <a href="/">
+              <img class="post-author-card__avatar" src="/assets/images/profile.png" alt="Kang Humin">
+            </a>
+          
+        </div>
+      </section>
+    </div>
+
+    
+      <div class="page__comments">
+  
+  
+      <h4 class="page__comments-title">댓글남기기</h4>
+      <section id="disqus_thread"></section>
+    
+</div>
+
+    
+  </article>
+</div>
+</div>
+    <footer class="personal-footer">
+      <a href="/">© 2026 Kang Humin</a>
+      <div><a href="/blog/">All Posts</a><a href="/feed.xml">RSS</a><a href="https://github.com/EncryH">GitHub</a></div>
+      
+      
+      <span class="personal-visitor-counter" data-visitor-site="https://encryh.github.io" data-visitor-snapshot-at="2026-12-03T08:48:19+09:00" data-visitor-snapshot-today="1">오늘 방문자 —</span>
+      
+    </footer>
+    
+      <script src="/assets/js/visitor-counter.js?v=1797596109" async></script>
+    
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+<script src="/assets/js/lunr/lunr.min.js"></script>
+<script src="/assets/js/lunr/lunr-store.js"></script>
+<script src="/assets/js/lunr/lunr-en.js"></script>
+
+
+
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQNMXJ0Q8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JQNMXJ0Q8Y', { 'anonymize_ip': false});
+</script>
+
+
+
+
+
+
+    
+  <script>
+    var disqus_config = function () {
+      this.page.url = "https://encryh.github.io/ai/iot-security-helper-agent/";  /* Replace PAGE_URL with your page's canonical URL variable */
+      this.page.identifier = "/ai/iot-security-helper-agent"; /* Replace PAGE_IDENTIFIER with your page's unique identifier variable */
+    };
+    (function() { /* DON'T EDIT BELOW THIS LINE */
+      var d = document, s = d.createElement('script');
+      s.src = 'https://EncryH.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+  
+
+
+
+
+    <script src="/assets/js/personal.js?v=1797596109" defer></script>
+  </body>
+</html>

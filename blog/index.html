@@ -1,0 +1,561 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="ko-KR" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Blog | EncryH.blog</title>
+<meta name="description" content="AI와 보안을 공부하고, 직접 서비스를 만들며 기록한 글입니다.">
+
+
+  <meta name="author" content="Kang Humin">
+  
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="EncryH.blog">
+<meta property="og:title" content="Blog">
+<meta property="og:url" content="https://encryh.github.io/blog/">
+
+
+  <meta property="og:description" content="AI와 보안을 공부하고, 직접 서비스를 만들며 기록한 글입니다.">
+
+
+
+  <meta property="og:image" content="https://encryh.github.io/assets/images/og-white.png">
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://encryh.github.io/blog/">
+
+
+
+
+
+
+
+
+
+
+
+  <meta name="naver-site-verification" content="3c15c6d78f6cd1cbe01cad2c8d186ed9c12876b5">
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="EncryH.blog Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png?v=1">
+
+<!-- Pretendard font -->
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<!-- end custom head snippets -->
+
+    <link rel="stylesheet" href="/assets/css/personal.css?v=1797596109">
+    
+  </head>
+  <body class="personal-site layout--default">
+    <a class="personal-skip" href="#main">본문 바로가기</a>
+    <header class="personal-header">
+      <a class="personal-logo" href="/" aria-label="KangHumin 홈">KangHumin<span>.</span></a>
+      <nav class="personal-nav" aria-label="주 메뉴">
+        <a href="/about/">About</a>
+        <a href="/projects/">Projects</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/research/">Research</a>
+      </nav>
+      <nav class="personal-socials" aria-label="소셜 프로필">
+        
+        
+          
+          
+          <a class="personal-social" href="https://github.com/EncryH" aria-label="GitHub 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.09c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+              
+          </a>
+          
+        
+          
+          
+          <a class="personal-social" href="https://www.linkedin.com/in/%ED%9B%84%EB%AF%BC-%EA%B0%95-b278b03b5/" aria-label="LinkedIn 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg>
+              
+          </a>
+          
+        
+          
+          
+          <a class="personal-social" href="https://instagram.com/h07zzm" aria-label="Instagram 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs><linearGradient id="header-instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFDC80"/><stop offset="25%" stop-color="#FCAF45"/><stop offset="50%" stop-color="#E1306C"/><stop offset="75%" stop-color="#C13584"/><stop offset="100%" stop-color="#5851DB"/></linearGradient></defs>
+                <rect width="24" height="24" rx="5.5" fill="url(#header-instagram-gradient)"/>
+                <rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="3.4" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="16.5" cy="7.5" r="1.1" fill="#fff"/>
+              </svg>
+            
+          </a>
+          
+        
+      </nav>
+    </header>
+    <div class="initial-content"><main id="main" class="personal-main" data-blog>
+  <header class="personal-page-heading"><h1>Blog<span>.</span></h1></header>
+  <div class="personal-blog-tools" data-blog-tools hidden>
+    <div class="personal-category-buttons" role="group" aria-label="카테고리">
+      <button type="button" data-blog-category="" aria-pressed="true">All <span>36</span></button>
+      
+      
+      <button type="button" data-blog-category="AI" aria-pressed="false">AI <span>2</span></button>
+      
+      <button type="button" data-blog-category="C" aria-pressed="false">C <span>3</span></button>
+      
+      <button type="button" data-blog-category="CTF" aria-pressed="false">CTF <span>1</span></button>
+      
+      <button type="button" data-blog-category="DAH" aria-pressed="false">DAH <span>1</span></button>
+      
+      <button type="button" data-blog-category="Data structure" aria-pressed="false">Data structure <span>3</span></button>
+      
+      <button type="button" data-blog-category="Hacking" aria-pressed="false">Hacking <span>3</span></button>
+      
+      <button type="button" data-blog-category="K-Shield" aria-pressed="false">K-Shield <span>1</span></button>
+      
+      <button type="button" data-blog-category="Linux" aria-pressed="false">Linux <span>4</span></button>
+      
+      <button type="button" data-blog-category="Linux Server" aria-pressed="false">Linux Server <span>3</span></button>
+      
+      <button type="button" data-blog-category="Portfolio" aria-pressed="false">Portfolio <span>1</span></button>
+      
+      <button type="button" data-blog-category="Wargame" aria-pressed="false">Wargame <span>13</span></button>
+      
+      <button type="button" data-blog-category="패킷" aria-pressed="false">패킷 <span>1</span></button>
+      
+    </div>
+    <label class="personal-search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" data-blog-search aria-label="검색" placeholder="검색" autocomplete="off"></label>
+  </div>
+  <div class="personal-list-heading"><p data-blog-count role="status" aria-live="polite">전체 36개 글</p><a href="/search/">본문까지 검색 <span aria-hidden="true">↗</span></a></div>
+  <div class="personal-post-list">
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Hacking" data-search="[리눅스 보안 실습] 패스워드 크래킹 [&quot;Hacking&quot;] [&quot;Metasploitable2&quot;, &quot;KaliLinux&quot;, &quot;7z&quot;, &quot;Python&quot;, &quot;rockyou&quot;, &quot;암호크래킹&quot;] [&quot;Metasploitable2&quot;, &quot;KaliLinux&quot;, &quot;7z&quot;, &quot;Python&quot;, &quot;rockyou&quot;, &quot;암호크래킹&quot;] 1. Metasploitable2에서 파일 생성">
+    <time datetime="2026-11-13T03:16:00+09:00">2026.11.13</time>
+    <h3><a href="/hacking/password-cracking-lab/">[리눅스 보안 실습] 패스워드 크래킹</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/hacking/password-cracking-lab/" aria-label="[리눅스 보안 실습] 패스워드 크래킹">
+      <img src="/image/2026-11-13-password-cracking-lab/07-cracking-result.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Hacking" data-search="Windows 10 Defender 우회 실습: Nim 리버스 셸로 원격 셸 획득 [&quot;Hacking&quot;] [&quot;Windows10&quot;, &quot;MicrosoftDefender&quot;, &quot;Nim&quot;, &quot;ReverseShell&quot;, &quot;Metasploit&quot;, &quot;KaliLinux&quot;, &quot;보안실습&quot;] [&quot;Windows10&quot;, &quot;MicrosoftDefender&quot;, &quot;Nim&quot;, &quot;ReverseShell&quot;, &quot;Metasploit&quot;, &quot;KaliLinux&quot;, &quot;보안실습&quot;]">
+    <time datetime="2026-10-11T03:25:00+09:00">2026.10.11</time>
+    <h3><a href="/hacking/windows10-defender-nim-reverse-shell/">Windows 10 Defender 우회 실습: Nim 리버스 셸로 원격 셸 획득</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/hacking/windows10-defender-nim-reverse-shell/" aria-label="Windows 10 Defender 우회 실습: Nim 리버스 셸로 원격 셸 획득">
+      <img src="/image/2026-10-11-windows10-defender-nim-reverse-shell/hero-defender-lab.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="AI" data-search="[인공지능 기반 상명 AI Training] Groq 기반 다중 모델 비교·평가 Open LLM Battle Agent [&quot;AI&quot;] [&quot;AI&quot;, &quot;LLM&quot;, &quot;Agent&quot;, &quot;LangChain&quot;, &quot;LangGraph&quot;, &quot;Middleware&quot;, &quot;Skill&quot;, &quot;Groq&quot;, &quot;Security&quot;] [&quot;AI&quot;, &quot;LLM&quot;, &quot;Agent&quot;, &quot;LangChain&quot;, &quot;LangGraph&quot;, &quot;Middleware&quot;, &quot;Skill&quot;, &quot;Groq&quot;, &quot;Security&quot;] 1. 프로젝트 배경">
+    <time datetime="2026-09-11T00:30:00+09:00">2026.09.11</time>
+    <h3><a href="/ai/open-llm-battle-agent/">[인공지능 기반 상명 AI Training] Groq 기반 다중 모델 비교·평가 Open LLM Battle Agent</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/ai/open-llm-battle-agent/" aria-label="[인공지능 기반 상명 AI Training] Groq 기반 다중 모델 비교·평가 Open LLM Battle Agent">
+      <img src="/image/2026-09-11-open-llm-battle-agent/langgraph-studio.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="AI" data-search="[인공지능 기반 상명 AI Training] RAG·Text2SQL 기반 IoT 디바이스 보안 점검 도우미 [&quot;AI&quot;] [&quot;AI&quot;, &quot;IoT&quot;, &quot;Security&quot;, &quot;RAG&quot;, &quot;Text2SQL&quot;, &quot;LangGraph&quot;, &quot;Streamlit&quot;, &quot;Qdrant&quot;, &quot;Supabase&quot;] [&quot;AI&quot;, &quot;IoT&quot;, &quot;Security&quot;, &quot;RAG&quot;, &quot;Text2SQL&quot;, &quot;LangGraph&quot;, &quot;Streamlit&quot;, &quot;Qdrant&quot;, &quot;Supabase&quot;] 1. 프로젝트 배경">
+    <time datetime="2026-08-27T22:20:00+09:00">2026.08.27</time>
+    <h3><a href="/ai/iot-security-helper-agent/">[인공지능 기반 상명 AI Training] RAG·Text2SQL 기반 IoT 디바이스 보안 점검 도우미</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/ai/iot-security-helper-agent/" aria-label="[인공지능 기반 상명 AI Training] RAG·Text2SQL 기반 IoT 디바이스 보안 점검 도우미">
+      <img src="/image/2026-08-27-iot-security-helper/home-screen.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="K-Shield" data-search="[K-Shield Jr] KISA K-Shield 주니어 기초과정 수료 [&quot;K-Shield&quot;] [&quot;K-Shield&quot;, &quot;KISA&quot;, &quot;정보보안&quot;, &quot;리눅스&quot;, &quot;윈도우&quot;, &quot;네트워크&quot;, &quot;보안교육&quot;, &quot;수료&quot;] [&quot;K-Shield&quot;, &quot;KISA&quot;, &quot;정보보안&quot;, &quot;리눅스&quot;, &quot;윈도우&quot;, &quot;네트워크&quot;, &quot;보안교육&quot;, &quot;수료&quot;] 1. K-Shield 주니어란?">
+    <time datetime="2026-07-31T21:30:00+09:00">2026.07.31</time>
+    <h3><a href="/k-shield/kshield-junior-basic/">[K-Shield Jr] KISA K-Shield 주니어 기초과정 수료</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/k-shield/kshield-junior-basic/" aria-label="[K-Shield Jr] KISA K-Shield 주니어 기초과정 수료">
+      <img src="/image/2026-07-31-kshield-junior/certificate.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="DAH" data-search="[DAH 2026] 국방 AI 방산 UAV 도메인 공격·방어 에이전트 설계 [&quot;DAH&quot;] [&quot;DAH&quot;, &quot;Hackathon&quot;, &quot;UAV&quot;, &quot;MAVLink&quot;, &quot;AI Agent&quot;, &quot;Docker&quot;, &quot;Python&quot;, &quot;방산&quot;, &quot;보안&quot;] [&quot;DAH&quot;, &quot;Hackathon&quot;, &quot;UAV&quot;, &quot;MAVLink&quot;, &quot;AI Agent&quot;, &quot;Docker&quot;, &quot;Python&quot;, &quot;방산&quot;, &quot;보안&quot;] 1. 참여 배경">
+    <time datetime="2026-07-27T23:40:00+09:00">2026.07.27</time>
+    <h3><a href="/dah/DAH2026-preliminary/">[DAH 2026] 국방 AI 방산 UAV 도메인 공격·방어 에이전트 설계</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/dah/DAH2026-preliminary/" aria-label="[DAH 2026] 국방 AI 방산 UAV 도메인 공격·방어 에이전트 설계">
+      <img src="/image/2026-07-27-DAH2026-preliminary/attack-agent-architecture.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row" data-post-row data-category="CTF" data-search="[CTF] K.knock · D-Alpha · CAUtion 동아리 연합 CTF Write-up [&quot;CTF&quot;] [&quot;CTF&quot;, &quot;Web&quot;, &quot;AI&quot;, &quot;Pwn&quot;, &quot;XXE&quot;, &quot;SSRF&quot;, &quot;LLM&quot;, &quot;Crypto&quot;, &quot;Writeup&quot;, &quot;HSPACE&quot;] [&quot;CTF&quot;, &quot;Web&quot;, &quot;AI&quot;, &quot;Pwn&quot;, &quot;XXE&quot;, &quot;SSRF&quot;, &quot;LLM&quot;, &quot;Crypto&quot;, &quot;Writeup&quot;, &quot;HSPACE&quot;] 대회 개요">
+    <time datetime="2026-07-27T22:15:00+09:00">2026.07.27</time>
+    <h3><a href="/ctf/kdc-union-ctf-writeup/">[CTF] K.knock · D-Alpha · CAUtion 동아리 연합 CTF Write-up</a></h3>
+    
+  </article>
+  
+  <article class="personal-post-row" data-post-row data-category="Data structure" data-search="[Data structure] C로 구현한 단순 연결 리스트 삽입 [&quot;Data structure&quot;] [&quot;C&quot;, &quot;Data structure&quot;, &quot;Linked List&quot;] [&quot;C&quot;, &quot;Data structure&quot;, &quot;Linked List&quot;] 1. 프로젝트 개요 자료구조 과목에서 C 언어 기반으로 단순 연결 리스트(Singly Linked List)를 구현하면서 세 가지 삽입 연산을 정리했다.">
+    <time datetime="2026-03-25T22:05:00+09:00">2026.03.25</time>
+    <h3><a href="/data%20structure/LinkedListInsert/">[Data structure] C로 구현한 단순 연결 리스트 삽입</a></h3>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="C" data-search="[Linux] GCC를 이용한 C 프로그램 컴파일 과정 실습 [&quot;C&quot;] [&quot;C&quot;, &quot;Linux&quot;] [&quot;C&quot;, &quot;Linux&quot;] 1. GCC란 무엇인가 GCC(GNU Compiler Collection)는 C, C++, Java 등 다양한 프로그래밍 언어를 컴파일할 수 있는 컴파일러이다.">
+    <time datetime="2026-01-01T16:10:00+09:00">2026.01.01</time>
+    <h3><a href="/c/LinuxC/">[Linux] GCC를 이용한 C 프로그램 컴파일 과정 실습</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/c/LinuxC/" aria-label="[Linux] GCC를 이용한 C 프로그램 컴파일 과정 실습">
+      <img src="/image/2026-01-01-LinuxC/%EC%BB%B4%ED%8C%8C%EC%9D%BC%EA%B3%BC%EC%A0%95.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row" data-post-row data-category="Data structure" data-search="[Data structure] 선형 리스트 원소 삭제 [&quot;Data structure&quot;] [&quot;C&quot;, &quot;Data structure&quot;] [&quot;C&quot;, &quot;Data structure&quot;] 선형 리스트 원소 삭제">
+    <time datetime="2025-12-21T21:45:00+09:00">2025.12.21</time>
+    <h3><a href="/data%20structure/ListDelete/">[Data structure] 선형 리스트 원소 삭제</a></h3>
+    
+  </article>
+  
+  <article class="personal-post-row" data-post-row data-category="Data structure" data-search="[Data structure] 선형 리스트 원소 삽입 [&quot;Data structure&quot;] [&quot;C&quot;, &quot;Data structure&quot;] [&quot;C&quot;, &quot;Data structure&quot;] 선형 리스트 원소 삽입 선형 리스트(Linear List)는 데이터를 순차적으로 저장하는 자료구조이며 일반적으로 배열(Array) 형태로 구현된다.">
+    <time datetime="2025-12-20T19:30:00+09:00">2025.12.20</time>
+    <h3><a href="/data%20structure/ListInsert/">[Data structure] 선형 리스트 원소 삽입</a></h3>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Wargame" data-search="[OverTheWire] Bandit - Level 11 → Level 12 [&quot;Wargame&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] Level 11 → Level 12">
+    <time datetime="2025-11-30T16:25:00+09:00">2025.11.30</time>
+    <h3><a href="/wargame/bandit1112/">[OverTheWire] Bandit - Level 11 → Level 12</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/wargame/bandit1112/" aria-label="[OverTheWire] Bandit - Level 11 → Level 12">
+      <img src="/image/2025-11-30-bandit1112/bandit1112.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Wargame" data-search="[OverTheWire] Bandit - Level 10 → Level 11 [&quot;Wargame&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] Level 10 → Level 11">
+    <time datetime="2025-11-30T13:40:00+09:00">2025.11.30</time>
+    <h3><a href="/wargame/bandit1011/">[OverTheWire] Bandit - Level 10 → Level 11</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/wargame/bandit1011/" aria-label="[OverTheWire] Bandit - Level 10 → Level 11">
+      <img src="/image/2025-11-30-bandit1011/bandit1011.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Wargame" data-search="[OverTheWire] Bandit - Level 9 → Level 10 [&quot;Wargame&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] Level 9 → Level 10">
+    <time datetime="2025-11-29T18:55:00+09:00">2025.11.29</time>
+    <h3><a href="/wargame/bandit910/">[OverTheWire] Bandit - Level 9 → Level 10</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/wargame/bandit910/" aria-label="[OverTheWire] Bandit - Level 9 → Level 10">
+      <img src="/image/2025-11-29-bandit910/bandit910.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Wargame" data-search="[OverTheWire] Bandit - Level 8 → Level 9 [&quot;Wargame&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] Level 8 → Level 9">
+    <time datetime="2025-11-29T15:30:00+09:00">2025.11.29</time>
+    <h3><a href="/wargame/bandit89/">[OverTheWire] Bandit - Level 8 → Level 9</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/wargame/bandit89/" aria-label="[OverTheWire] Bandit - Level 8 → Level 9">
+      <img src="/image/2025-11-29-bandit89/bandit89.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Wargame" data-search="[OverTheWire] Bandit - Level 7 → Level 8 [&quot;Wargame&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] Level 7 → Level 8">
+    <time datetime="2025-11-28T21:05:00+09:00">2025.11.28</time>
+    <h3><a href="/wargame/bandit78/">[OverTheWire] Bandit - Level 7 → Level 8</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/wargame/bandit78/" aria-label="[OverTheWire] Bandit - Level 7 → Level 8">
+      <img src="/image/2025-11-28-bandit78/bandit78.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Wargame" data-search="[OverTheWire] Bandit - Level 6 → Level 7 [&quot;Wargame&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] Level 6 → Level 7">
+    <time datetime="2025-11-28T16:20:00+09:00">2025.11.28</time>
+    <h3><a href="/wargame/bandit67/">[OverTheWire] Bandit - Level 6 → Level 7</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/wargame/bandit67/" aria-label="[OverTheWire] Bandit - Level 6 → Level 7">
+      <img src="/image/2025-11-28-bandit67/bandit67.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Wargame" data-search="[OverTheWire] Bandit - Level 5 → Level 6 [&quot;Wargame&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] Level 5 → Level 6">
+    <time datetime="2025-11-28T14:50:00+09:00">2025.11.28</time>
+    <h3><a href="/wargame/bandit56/">[OverTheWire] Bandit - Level 5 → Level 6</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/wargame/bandit56/" aria-label="[OverTheWire] Bandit - Level 5 → Level 6">
+      <img src="/image/2025-11-28-bandit56/bandit56.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Wargame" data-search="[OverTheWire] Bandit - Level 4 → Level 5 [&quot;Wargame&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] Level 4 → Level 5">
+    <time datetime="2025-11-27T22:40:00+09:00">2025.11.27</time>
+    <h3><a href="/wargame/bandit45/">[OverTheWire] Bandit - Level 4 → Level 5</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/wargame/bandit45/" aria-label="[OverTheWire] Bandit - Level 4 → Level 5">
+      <img src="/image/2025-11-27-bandit45/bandit45.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Wargame" data-search="[OverTheWire] Bandit - Level 3 → Level 4 [&quot;Wargame&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] Level 3 → Level 4">
+    <time datetime="2025-11-27T17:15:00+09:00">2025.11.27</time>
+    <h3><a href="/wargame/bandit34/">[OverTheWire] Bandit - Level 3 → Level 4</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/wargame/bandit34/" aria-label="[OverTheWire] Bandit - Level 3 → Level 4">
+      <img src="/image/2025-11-27-bandit34/bandit34.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Wargame" data-search="[OverTheWire] Bandit - Level 2 → Level 3 [&quot;Wargame&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] Level 2 → Level 3">
+    <time datetime="2025-11-26T20:35:00+09:00">2025.11.26</time>
+    <h3><a href="/wargame/bandit23/">[OverTheWire] Bandit - Level 2 → Level 3</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/wargame/bandit23/" aria-label="[OverTheWire] Bandit - Level 2 → Level 3">
+      <img src="/image/2025-11-26-bandit23/bandit23.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Wargame" data-search="[OverTheWire] Bandit - Level 1 → Level 2 [&quot;Wargame&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] Level 1 → Level 2">
+    <time datetime="2025-11-25T21:10:00+09:00">2025.11.25</time>
+    <h3><a href="/wargame/bandti12/">[OverTheWire] Bandit - Level 1 → Level 2</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/wargame/bandti12/" aria-label="[OverTheWire] Bandit - Level 1 → Level 2">
+      <img src="/image/2025-11-25-bandit12/bandit12.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Wargame" data-search="[OverTheWire] Bandit - Level 0 → Level 1 [&quot;Wargame&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] Level 0 → Level 1 먼저 홈 디렉터리에 readme이 있는지 확인한다.">
+    <time datetime="2025-11-24T19:45:00+09:00">2025.11.24</time>
+    <h3><a href="/wargame/bandit01/">[OverTheWire] Bandit - Level 0 → Level 1</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/wargame/bandit01/" aria-label="[OverTheWire] Bandit - Level 0 → Level 1">
+      <img src="/image/2025-11-24-bandit01/bandit01.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Wargame" data-search="[OverTheWire] Bandit - Level 0 [&quot;Wargame&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] [&quot;Linux&quot;, &quot;overthewire&quot;, &quot;bandit&quot;] Level 0 Bandit Level 0 문제에서는 SSH를 이용하여 OverTheWire 서버에 접속해야 한다.">
+    <time datetime="2025-11-24T18:20:00+09:00">2025.11.24</time>
+    <h3><a href="/wargame/bandit0/">[OverTheWire] Bandit - Level 0</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/wargame/bandit0/" aria-label="[OverTheWire] Bandit - Level 0">
+      <img src="/image/2025-11-24-bandit0/bandit.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="C" data-search="C언어 포인터 개념과 메모리 구조 이해 [&quot;C&quot;] [&quot;C&quot;] [&quot;C&quot;] 포인터(Pointer)란? 포인터는 메모리 주소(Address)를 저장하는 변수이다. 일반 변수는 값을 저장하지만, 포인터 변수는 다른 변수의 위치(주소)를 가리킨다.">
+    <time datetime="2025-11-20T20:15:00+09:00">2025.11.20</time>
+    <h3><a href="/c/pointer/">C언어 포인터 개념과 메모리 구조 이해</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/c/pointer/" aria-label="C언어 포인터 개념과 메모리 구조 이해">
+      <img src="/image/2025-11-20-pointer/%EB%8F%99%EC%A0%81%ED%95%A0%EB%8B%B9%EC%9D%B4%EB%AF%B8%EC%A7%80.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Linux Server" data-search="Ubuntu 기반 Apache + PHP + MariaDB 웹 서버 구축 및 웹 해킹 실습 환경 구성 [&quot;Linux Server&quot;] [&quot;ubuntu&quot;, &quot;웹 해킹&quot;] [&quot;ubuntu&quot;, &quot;웹 해킹&quot;] Apache + PHP + MariaDB 웹 서버 구축 및 웹 해킹 실습 환경 구성">
+    <time datetime="2025-10-25T15:30:00+09:00">2025.10.25</time>
+    <h3><a href="/linux%20server/WebServer/">Ubuntu 기반 Apache + PHP + MariaDB 웹 서버 구축 및 웹 해킹 실습 환경 구성</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/linux%20server/WebServer/" aria-label="Ubuntu 기반 Apache + PHP + MariaDB 웹 서버 구축 및 웹 해킹 실습 환경 구성">
+      <img src="/image/2025-10-25-WebServer/%EC%9B%B9%20%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EB%A1%9C%20%EC%8B%A4%EC%8A%B5%20%EC%84%9C%EB%B2%84%20IP%20%EC%A0%91%EC%86%8D%20%EC%97%AC%EB%B6%80%20%ED%99%95%EC%9D%B8.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Linux Server" data-search="UFW 방화벽 설정 및 웹 서비스 접근 제어 실습 [&quot;Linux Server&quot;] [&quot;ubuntu&quot;, &quot;kali&quot;, &quot;방화벽&quot;] [&quot;ubuntu&quot;, &quot;kali&quot;, &quot;방화벽&quot;] 리눅스 ufw를 이용한 웹 서비스 방화벽 정책 실습">
+    <time datetime="2025-10-23T19:50:00+09:00">2025.10.23</time>
+    <h3><a href="/linux%20server/ufw/">UFW 방화벽 설정 및 웹 서비스 접근 제어 실습</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/linux%20server/ufw/" aria-label="UFW 방화벽 설정 및 웹 서비스 접근 제어 실습">
+      <img src="/image/2025-10-23-ufw/%EB%B0%A9%ED%99%94%EB%B2%BD%20%EC%82%AC%EC%A7%84.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Linux Server" data-search="리눅스 실습 네트워크 구성 [&quot;Linux Server&quot;] [&quot;ubuntu&quot;, &quot;kali&quot;] [&quot;ubuntu&quot;, &quot;kali&quot;] 모의해킹을 위한 리눅스 실습 네트워크 구성">
+    <time datetime="2025-10-21T20:10:00+09:00">2025.10.21</time>
+    <h3><a href="/linux%20server/Linux/">리눅스 실습 네트워크 구성</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/linux%20server/Linux/" aria-label="리눅스 실습 네트워크 구성">
+      <img src="/image/2025-10-21-Linux/%EC%8B%A4%EC%8A%B5%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%20%EA%B5%AC%EC%84%B1.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row" data-post-row data-category="Portfolio" data-search="[Field Note] Battery Manufacturing CIM Setup Experience [&quot;Portfolio&quot;] [&quot;Portfolio&quot;, &quot;CIM&quot;, &quot;MES&quot;, &quot;PLC&quot;, &quot;Factory System&quot;, &quot;Field Experience&quot;] [&quot;Portfolio&quot;, &quot;CIM&quot;, &quot;MES&quot;, &quot;PLC&quot;, &quot;Factory System&quot;, &quot;Field Experience&quot;] 1. 참여 배경">
+    <time datetime="2025-09-30T22:20:00+09:00">2025.09.30</time>
+    <h3><a href="/portfolio/Daeheung-CIM-setting/">[Field Note] Battery Manufacturing CIM Setup Experience</a></h3>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Linux" data-search="네트워크 관리 명령어 [&quot;Linux&quot;] [&quot;Linux&quot;, &quot;네트워크&quot;] [&quot;Linux&quot;, &quot;네트워크&quot;] 리눅스 서버 관리 명령어">
+    <time datetime="2025-08-06T15:30:00+09:00">2025.08.06</time>
+    <h3><a href="/linux/Linux4/">네트워크 관리 명령어</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/linux/Linux4/" aria-label="네트워크 관리 명령어">
+      <img src="/image/2025-08-06-Linux4/ifconfig%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%20%EC%A0%95%EB%B3%B4%20%ED%99%95%EC%9D%B8.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="패킷" data-search="Wireshark를 활용한 패킷 흐름 살펴보기 [&quot;패킷&quot;] [&quot;wireshark&quot;, &quot;패킷&quot;, &quot;네트워크&quot;, &quot;통신&quot;] [&quot;wireshark&quot;, &quot;패킷&quot;, &quot;네트워크&quot;, &quot;통신&quot;] 네트워크 보안">
+    <time datetime="2025-08-01T18:50:00+09:00">2025.08.01</time>
+    <h3><a href="/%ED%8C%A8%ED%82%B7/Wireshark/">Wireshark를 활용한 패킷 흐름 살펴보기</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/%ED%8C%A8%ED%82%B7/Wireshark/" aria-label="Wireshark를 활용한 패킷 흐름 살펴보기">
+      <img src="/image/2025-08-01-Linux3/Wireshark%20%EC%BA%A1%EC%B2%98.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Linux" data-search="사용자 및 파일 권한 관리 명령어 [&quot;Linux&quot;] [&quot;Linux&quot;, &quot;권한&quot;] [&quot;Linux&quot;, &quot;권한&quot;] 리눅스 서버 관리 명령어">
+    <time datetime="2025-08-01T16:35:00+09:00">2025.08.01</time>
+    <h3><a href="/linux/Linux3/">사용자 및 파일 권한 관리 명령어</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/linux/Linux3/" aria-label="사용자 및 파일 권한 관리 명령어">
+      <img src="/image/2025-08-01-Linux3/%ED%8C%8C%EC%9D%BC%EA%B6%8C%ED%95%9C%EC%84%A4%EB%AA%85.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="Linux" data-search="리눅스 기본 명령어 [&quot;Linux&quot;] [&quot;Linux&quot;] [&quot;Linux&quot;] 리눅스 서버 관리 명령어">
+    <time datetime="2025-07-31T17:45:00+09:00">2025.07.31</time>
+    <h3><a href="/linux/Linux2/">리눅스 기본 명령어</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/linux/Linux2/" aria-label="리눅스 기본 명령어">
+      <img src="/image/2025-07-31-Linux2/ls.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+  <article class="personal-post-row" data-post-row data-category="Linux" data-search="리눅스 설치 [&quot;Linux&quot;] [&quot;Linux&quot;, &quot;Ubuntu&quot;, &quot;VirtualBox&quot;] [&quot;Linux&quot;, &quot;Ubuntu&quot;, &quot;VirtualBox&quot;] 가상머신 VirtualBox에 Ubuntu 설치 과정">
+    <time datetime="2025-06-29T14:20:00+09:00">2025.06.29</time>
+    <h3><a href="/linux/Linux1/">리눅스 설치</a></h3>
+    
+  </article>
+  
+  <article class="personal-post-row" data-post-row data-category="Hacking" data-search="🔵 Toss Hacking [&quot;Hacking&quot;] [&quot;해킹&quot;, &quot;Toss&quot;] [&quot;해킹&quot;, &quot;Toss&quot;] 실제 해킹 과정을 보여주는 토스 화이트해커 팀">
+    <time datetime="2024-12-20T20:45:00+09:00">2024.12.20</time>
+    <h3><a href="/hacking/Toss_Hacking/">🔵 Toss Hacking</a></h3>
+    
+  </article>
+  
+  <article class="personal-post-row personal-post-row--with-image" data-post-row data-category="C" data-search="🎮 C언어 테트리스 프로젝트 [&quot;C&quot;] [&quot;프로젝트&quot;] [&quot;프로젝트&quot;] C언어 테트리스 콘솔 게임">
+    <time datetime="2023-12-25T15:20:00+09:00">2023.12.25</time>
+    <h3><a href="/c/Tetris/">🎮 C언어 테트리스 프로젝트</a></h3>
+    
+    <a class="personal-post-thumbnail" href="/c/Tetris/" aria-label="🎮 C언어 테트리스 프로젝트">
+      <img src="/image/2025-08-12-Tetris/Tetris_Game%20%EC%8B%A4%ED%96%89%20%ED%99%94%EB%A9%B4.png" alt="" width="104" height="68" loading="lazy">
+    </a>
+    
+  </article>
+  
+</div>
+
+  <nav class="personal-blog-pagination" data-blog-pagination aria-label="글 목록 페이지" hidden></nav>
+  <div class="personal-empty" data-blog-empty hidden><p>검색 결과가 없습니다.</p><button type="button" data-blog-reset>검색 조건 지우기</button></div>
+</main>
+</div>
+    <footer class="personal-footer">
+      <a href="/">© 2026 Kang Humin</a>
+      <div><a href="/blog/">All Posts</a><a href="/feed.xml">RSS</a><a href="https://github.com/EncryH">GitHub</a></div>
+      
+      
+      <span class="personal-visitor-counter" data-visitor-site="https://encryh.github.io" data-visitor-snapshot-at="2026-12-03T08:48:19+09:00" data-visitor-snapshot-today="1">오늘 방문자 —</span>
+      
+    </footer>
+    
+      <script src="/assets/js/visitor-counter.js?v=1797596109" async></script>
+    
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+<script src="/assets/js/lunr/lunr.min.js"></script>
+<script src="/assets/js/lunr/lunr-store.js"></script>
+<script src="/assets/js/lunr/lunr-en.js"></script>
+
+
+
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQNMXJ0Q8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JQNMXJ0Q8Y', { 'anonymize_ip': false});
+</script>
+
+
+
+
+
+
+
+
+    <script src="/assets/js/personal.js?v=1797596109" defer></script>
+  </body>
+</html>

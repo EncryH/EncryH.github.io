@@ -1,0 +1,437 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="ko-KR" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>UFW 방화벽 설정 및 웹 서비스 접근 제어 실습 | EncryH.blog</title>
+<meta name="description" content="리눅스 ufw를 이용한 웹 서비스 방화벽 정책 실습">
+
+
+  <meta name="author" content="Kang Humin">
+  
+  <meta property="article:author" content="Kang Humin">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="EncryH.blog">
+<meta property="og:title" content="UFW 방화벽 설정 및 웹 서비스 접근 제어 실습">
+<meta property="og:url" content="https://encryh.github.io/linux%20server/ufw/">
+
+
+  <meta property="og:description" content="리눅스 ufw를 이용한 웹 서비스 방화벽 정책 실습">
+
+
+
+  <meta property="og:image" content="https://encryh.github.io/image/2025-10-23-ufw/%EB%B0%A9%ED%99%94%EB%B2%BD%20%EC%82%AC%EC%A7%84.png">
+
+
+
+
+
+  <meta property="article:published_time" content="2025-10-23T19:50:00+09:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://encryh.github.io/linux%20server/ufw/">
+
+
+
+
+
+
+
+
+
+
+
+  <meta name="naver-site-verification" content="3c15c6d78f6cd1cbe01cad2c8d186ed9c12876b5">
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="EncryH.blog Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png?v=1">
+
+<!-- Pretendard font -->
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<!-- end custom head snippets -->
+
+    <link rel="stylesheet" href="/assets/css/personal.css?v=1797596109">
+    
+  </head>
+  <body class="personal-site layout--single">
+    <a class="personal-skip" href="#main">본문 바로가기</a>
+    <header class="personal-header">
+      <a class="personal-logo" href="/" aria-label="KangHumin 홈">KangHumin<span>.</span></a>
+      <nav class="personal-nav" aria-label="주 메뉴">
+        <a href="/about/">About</a>
+        <a href="/projects/">Projects</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/research/">Research</a>
+      </nav>
+      <nav class="personal-socials" aria-label="소셜 프로필">
+        
+        
+          
+          
+          <a class="personal-social" href="https://github.com/EncryH" aria-label="GitHub 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.09c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+              
+          </a>
+          
+        
+          
+          
+          <a class="personal-social" href="https://www.linkedin.com/in/%ED%9B%84%EB%AF%BC-%EA%B0%95-b278b03b5/" aria-label="LinkedIn 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg>
+              
+          </a>
+          
+        
+          
+          
+          <a class="personal-social" href="https://instagram.com/h07zzm" aria-label="Instagram 프로필">
+            
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs><linearGradient id="header-instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFDC80"/><stop offset="25%" stop-color="#FCAF45"/><stop offset="50%" stop-color="#E1306C"/><stop offset="75%" stop-color="#C13584"/><stop offset="100%" stop-color="#5851DB"/></linearGradient></defs>
+                <rect width="24" height="24" rx="5.5" fill="url(#header-instagram-gradient)"/>
+                <rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="3.4" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="16.5" cy="7.5" r="1.1" fill="#fff"/>
+              </svg>
+            
+          </a>
+          
+        
+      </nav>
+    </header>
+    <div class="initial-content">
+
+
+
+
+  
+    
+
+
+
+<nav class="breadcrumbs">
+  <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+    
+    
+    
+      
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
+
+          <meta itemprop="position" content="1" />
+        </li>
+        <span class="sep">/</span>
+      
+      
+        
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          
+            
+            <a href="/blog/?category=Linux+Server" itemprop="item"><span itemprop="name">Linux Server</span></a>
+          
+          <meta itemprop="position" content="2" />
+        </li>
+        <span class="sep">/</span>
+      
+    
+      
+      
+        <li class="current">UFW 방화벽 설정 및 웹 서비스 접근 제어 실습</li>
+      
+    
+  </ol>
+</nav>
+
+  
+
+
+<div id="main" role="main">
+  
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="UFW 방화벽 설정 및 웹 서비스 접근 제어 실습">
+    <meta itemprop="description" content="리눅스 ufw를 이용한 웹 서비스 방화벽 정책 실습">
+    <meta itemprop="datePublished" content="2025-10-23T19:50:00+09:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header class="page__header-tistory">
+          
+            <span class="page__category-label">Linux Server</span>
+          
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://encryh.github.io/linux%20server/ufw/" itemprop="url">UFW 방화벽 설정 및 웹 서비스 접근 제어 실습
+</a>
+          </h1>
+          <div class="page__header-meta">
+            <span class="page__header-author">Kang Humin</span>
+            
+              <span class="page__header-sep">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+              <span class="page__header-date">2025. 10. 23. 19:50</span>
+            
+          </div>
+          <hr class="page__header-divider">
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc">
+              <details class="toc__toggle" open>
+                <summary class="nav__title"><i class="fas fa-file-alt"></i> 목차</summary>
+                <ul class="toc__menu"><li><a href="#리눅스-ufw를-이용한-웹-서비스-방화벽-정책-실습">리눅스 ufw를 이용한 웹 서비스 방화벽 정책 실습</a></li><li><a href="#리눅스-시스템-보안-기초">리눅스 시스템 보안 기초</a><ul><li><a href="#사용자-계정의-보안-사고공격">사용자 계정의 보안 사고/공격</a></li></ul></li><li><a href="#방화벽">방화벽</a><ul><li><a href="#방화벽-정책-추가삭제">방화벽 정책 추가/삭제</a><ul><li><a href="#서비스-이름">서비스 이름</a></li></ul></li><li><a href="#포트번호">포트번호</a></li><li><a href="#특정-ip-주소에-대한-방화벽-설정">특정 IP 주소에 대한 방화벽 설정</a></li><li><a href="#웹-서비스를-위한-방화벽-정책-설정하기">웹 서비스를 위한 방화벽 정책 설정하기</a><ul><li><a href="#우분투">우분투</a></li><li><a href="#칼리">칼리</a></li><li><a href="#우분투-1">우분투</a></li><li><a href="#칼리-1">칼리</a></li></ul></li></ul></li><li><a href="#정리">정리</a></li></ul>
+              </details>
+            </nav>
+          </aside>
+        
+        <h1 id="리눅스-ufw를-이용한-웹-서비스-방화벽-정책-실습">리눅스 ufw를 이용한 웹 서비스 방화벽 정책 실습</h1>
+
+<h1 id="리눅스-시스템-보안-기초">리눅스 시스템 보안 기초</h1>
+<p>리눅스 서버를 운영할 때 보안이 가장 취약한 부분은 사용자 계정이다.</p>
+
+<p>사용자 계정의 비밀번호 등이 너무 쉬우면 정보가 잘 유출되기 때문이다. 그래서 공격자가 사용자 정보를 해킹하는 사례가 증가하고 있다.</p>
+
+<h2 id="사용자-계정의-보안-사고공격">사용자 계정의 보안 사고/공격</h2>
+<p>사용자 계정의 보안을 위협하는 유형은 크게 무차별 대입 공격(사전 대입 공격), 시스템 계정의 유출, 파일 및 디렉터리의 변조와 유출로 나뉜다.</p>
+
+<p>무차별 대입 공격 : 비밀번호를 무작위로 입력하여 사용자 또는 시스템 계정의 비밀번호를 알아내는 방법</p>
+
+<p>시스템 계정 유출 : 모든 권한을 가진 root 사용자의 비밀번호를 취득하는 것으로. 각종 사용자의 계정 정보를 탈취해서 서비스 중단과 같은 문제가 발생할 수 있다.</p>
+
+<p>파일 및 디렉터리의 변조와 유출 : 서버 내에 저장된 데이터를 변조하거나 유출하는 방법으로, 개인 정보 혹은 금융 정보가 노출되는 문제를 일으킬 수 있다.</p>
+
+<h1 id="방화벽">방화벽</h1>
+<p>방화벽이란 불법으로 외부에서 침입하는 것을 차단하고 내부에서 정보가 유출되는 것을 방지하는 침입 차단 시스템이다.</p>
+
+<p>서버 간 통신 데이터를 ‘패킷’이라고 부르는데, 방화벽은 외부에서 들어오는 패킷인 인바운드(inbound)와 서버에서 나가는 패킷인 아웃바운드(outbound)에 대한 정책을 설정하여 정책에 따라 패킷을 허가하거나 거부하는 방식으로 작동한다.</p>
+
+<p><img src="/image/2025-10-23-ufw/방화벽 사진.png" alt="방화벽 사진" />
+방화벽의 종류로는 네트워크에 별도의 장비를 구성된 방식과 윈도우나 리눅스 서버내에 서비스 형태로 구성된 방식이 있다.</p>
+
+<p>방화벽 서비스 확인 [비활성 상태이므로 현재 방화벽은 작동하지 않는다]
+<img src="/image/2025-10-23-ufw/방화벽 서비스 확인.png" alt="방화벽 서비스 확인" /></p>
+
+<p>방화벽 작동
+<img src="/image/2025-10-23-ufw/방화벽 작동.png" alt="방화벽 작동" /></p>
+
+<p>현재 사용 중인 방화벽 정책을 확인
+<img src="/image/2025-10-23-ufw/현재 사용중인 방화벽 정책 확인.png" alt="현재 사용중인 방화벽 정책 확인" /></p>
+
+<h2 id="방화벽-정책-추가삭제">방화벽 정책 추가/삭제</h2>
+<p>방화벽은 서비스 단위 (HTTP, SSH) 혹은 포트 단위 (22/tcp)로 설정할 수 있다.</p>
+
+<h3 id="서비스-이름">서비스 이름</h3>
+<p>방화벽 SSH 서비스 허용 정책 추가 및 확인</p>
+
+<p><img src="/image/2025-10-23-ufw/방화벽 SSH 서비스 허용 정책 추가 및 확인.png" alt="방화벽 SSH 서비스 허용 정책 추가 및 확인" /></p>
+<ul>
+  <li>SSH 서비스 차단 정책을 추가하려면 allow 대신 deny를 입력한다.</li>
+</ul>
+
+<p><img src="/image/2025-10-23-ufw/방화벽 SSH 정책 삭제.png" alt="방화벽 SSH 정책 삭제" /></p>
+<ul>
+  <li>정책 삭제는 지우고자 하는 정책 앞에 delete를 붙여서 실행한다 [sudo ufw delete deny ssh]</li>
+</ul>
+
+<h2 id="포트번호">포트번호</h2>
+<p>포트별 방화벽 정책 추가/삭제 형식
+sudo ufw [허용/차단] [포트 번호]/[tcp/udp]</p>
+
+<p>방화벽 22번 TCP 포트 허용 정책 추가 및 확인
+<img src="/image/2025-10-23-ufw/방화벽 22번 TCP 포트 허용 정책 추가 및 확인.png" alt="방화벽 22번 TCP 포트 허용 정책 추가 및 확인" /></p>
+
+<p>deny, delete
+<img src="/image/2025-10-23-ufw/deny, delete.png" alt="deny, delete" /></p>
+
+<h2 id="특정-ip-주소에-대한-방화벽-설정">특정 IP 주소에 대한 방화벽 설정</h2>
+<p>지금까지 설정한 방화벽 정책은 주소에 대한 설정 없이 모든 주소에 대해 적용되는 설정이었다. 
+그러나 기업에서 특정 IP 대역만 일부 서비스에 접근할 수 있도록 방화벽 정책을 추가한다거나 악성 IP 공격을 막기 위해 특정 IP만 차단하는 정책을 추가하는 등 세부 IP에 대해서만 설정이 필요한 경우가 있다.</p>
+
+<p>특정 IP 주소는 from, to 명령어로 지정할 수 있다.</p>
+
+<p>방화벽 192.168.100.0/24 대역에서 22번 포트에 접근 가능하도록 허용
+<img src="/image/2025-10-23-ufw/방화벽 192.168.100.0, 24 대역에서 22번 포트에 접근 가능하도록 허용.png" alt="방화벽 192.168.100.0, 24 대역에서 22번 포트에 접근 가능하도록 허용" /></p>
+
+<h2 id="웹-서비스를-위한-방화벽-정책-설정하기">웹 서비스를 위한 방화벽 정책 설정하기</h2>
+<p>이번에는 방화벽이 제대로 작동하는지 확인해야 하니까 확인을 위해 간단한 웹 서버를 구축한 후 방화벽 정책을 변경하여 웹 서비스 접속을 허용하는 실습 수행.</p>
+
+<h3 id="우분투">우분투</h3>
+<ol>
+  <li>터미널에서 sudo apt install apache2를 입력하여 설치 후 systemctl start apache 입력해 실행한다. 
+<img src="/image/2025-10-23-ufw/우분투 아파치 인증.png" alt="우분투 아파치 인증" /></li>
+</ol>
+
+<p>웹 브라우저 실행 후 웹 브라우저에서 <a href="http://192.168.100.xn--11-tv8j/">http://192.168.100.11을</a> 입력하여 테스트 페이지가 열리는지 확인한다.
+<img src="/image/2025-10-23-ufw/웹 브라우저 실행 후 테스트 페이지 열리는지 확인.png" alt="웹 브라우저 실행 후 테스트 페이지 열리는지 확인" /></p>
+
+<h3 id="칼리">칼리</h3>
+<p>방화벽을 거칠 때 웹 서비스에 접속이 가능한지 확인하기 위해 칼리 리눅스를 켠 뒤 로그인한 후 웹브라우저를 실행한다. 
+<img src="/image/2025-10-23-ufw/칼리 접속 가능 확인 여부.png" alt="칼리 접속 가능 확인 여부" />
+이전 192.168.100.11에 접속하면 방화벽에 막혀 해당 웹 서비스에 접근하지 못하는 것을 알 수 있다.</p>
+
+<h3 id="우분투-1">우분투</h3>
+<p>다시 우분투로 돌아와 해당 웹 서비스에 접근할 수 있도록 방화벽 정책을 허용
+<img src="/image/2025-10-23-ufw/우분투로 돌아와 웹 서비스 접근 방화벽 정책 허용.png" alt="우분투로 돌아와 웹 서비스 접근 방화벽 정책 허용" /></p>
+
+<h3 id="칼리-1">칼리</h3>
+<p>칼리 리눅스로 돌아가 다시 웹 페이지에 접속해보니 정상적으로 패킷을 통과하여 접속이 되는 것을 확인할 수 있다.
+<img src="/image/2025-10-23-ufw/정상적으로 패킷을 통과하여 접속이 되는 것 확인 (칼리).png" alt="정상적으로 패킷을 통과하여 접속이 되는 것 확인 (칼리)" /></p>
+
+<h1 id="정리">정리</h1>
+<p>리눅스 시스템의 부팅 과정에서 시스템 접근 인증을 우회하는 보안 위협에 대응하기 위해 부트로더 GRUB 비밀번호를 설정하여 보안을 강화하는 방법 및 ufw를 이용해 웹 서비스 방화벽 정책을 추가하면서 최소한의 권한으로 서비스를 허용하는 실습을 진행하였다.</p>
+
+<p>리눅스에 웹 서비스나 데이터베이스 서비스를 운영할 때 운영체제 내 보안이 취약하면 서비스 보안도 위협을 받게 된다. 따라서 리눅스 설치 후 부팅부터 사용자 권한까지 리눅스의 기본 보안 서비스에 대한 설정은 서비스 보안에 있어서 기본적이면서도 가장 중요한 활동이라고 할 수 있다.</p>
+
+        
+
+        
+          <div class="post-tags">
+            <span class="post-tags__badge">Tag</span>
+            
+              <span class="post-tags__item">ubuntu,</span>
+            
+              <span class="post-tags__item">kali,</span>
+            
+              <span class="post-tags__item">방화벽</span>
+            
+          </div>
+        
+
+        <div class="post-author-card">
+          <div class="post-author-card__info">
+            <a href="/" class="post-author-card__name">Kang Humin</a>
+            <p class="post-author-card__bio">AI · Security 기술 블로그</p>
+          </div>
+          
+            <a href="/">
+              <img class="post-author-card__avatar" src="/assets/images/profile.png" alt="Kang Humin">
+            </a>
+          
+        </div>
+      </section>
+    </div>
+
+    
+      <div class="page__comments">
+  
+  
+      <h4 class="page__comments-title">댓글남기기</h4>
+      <section id="disqus_thread"></section>
+    
+</div>
+
+    
+  </article>
+</div>
+</div>
+    <footer class="personal-footer">
+      <a href="/">© 2026 Kang Humin</a>
+      <div><a href="/blog/">All Posts</a><a href="/feed.xml">RSS</a><a href="https://github.com/EncryH">GitHub</a></div>
+      
+      
+      <span class="personal-visitor-counter" data-visitor-site="https://encryh.github.io" data-visitor-snapshot-at="2026-12-03T08:48:19+09:00" data-visitor-snapshot-today="1">오늘 방문자 —</span>
+      
+    </footer>
+    
+      <script src="/assets/js/visitor-counter.js?v=1797596109" async></script>
+    
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+<script src="/assets/js/lunr/lunr.min.js"></script>
+<script src="/assets/js/lunr/lunr-store.js"></script>
+<script src="/assets/js/lunr/lunr-en.js"></script>
+
+
+
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQNMXJ0Q8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JQNMXJ0Q8Y', { 'anonymize_ip': false});
+</script>
+
+
+
+
+
+
+    
+  <script>
+    var disqus_config = function () {
+      this.page.url = "https://encryh.github.io/linux%20server/ufw/";  /* Replace PAGE_URL with your page's canonical URL variable */
+      this.page.identifier = "/linux%20server/ufw"; /* Replace PAGE_IDENTIFIER with your page's unique identifier variable */
+    };
+    (function() { /* DON'T EDIT BELOW THIS LINE */
+      var d = document, s = d.createElement('script');
+      s.src = 'https://EncryH.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+  
+
+
+
+
+    <script src="/assets/js/personal.js?v=1797596109" defer></script>
+  </body>
+</html>
